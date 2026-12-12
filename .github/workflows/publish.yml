@@ -1,0 +1,65 @@
+name: Publish portfolio
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: portfolio-production
+jobs:
+  publish:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SITE_URL: https://yeshuaobi.com
+      SANITY_PROJECT_ID: dntp46vk
+      SANITY_DATASET: production
+      CLOUDFLARE_ACCOUNT_ID: 4cc9c7cf9ced4d7ddfbd94fb29a84342
+    steps:
+      - id: credentials
+        env:
+          SANITY_BUILD_TOKEN: ${{ secrets.SANITY_BUILD_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [[ -z "$SANITY_BUILD_TOKEN" || -z "$CLOUDFLARE_API_TOKEN" ]]; then
+            echo "::warning::Configure both SANITY_BUILD_TOKEN and CLOUDFLARE_API_TOKEN in repository Actions secrets."
+            if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then exit 1; fi
+          else
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.credentials.outputs.ready
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        if: steps.credentials.outputs.ready
+        with:
+          node-version: 24
+      - id: check
+        if: steps.credentials.outputs.ready
+        name: Compare published revisions with the live build
+        env:
+          SANITY_BUILD_TOKEN: ${{ secrets.SANITY_BUILD_TOKEN }}
+        run: |
+          revision=$(node scripts/published-revision.mjs)
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          live=$(curl -sS --retry 2 "$SITE_URL/portfolio-revision.txt?run=$GITHUB_RUN_ID")
+          if [[ "$live" != "$(git rev-parse HEAD)-$revision" || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.check.outputs.changed
+        run: npm ci && npm test
+      - if: steps.check.outputs.changed
+        env:
+          SANITY_BUILD_TOKEN: ${{ secrets.SANITY_BUILD_TOKEN }}
+          REVISION: ${{ steps.check.outputs.revision }}
+        run: |
+          npm run build:static
+          test "$(node scripts/published-revision.mjs)" = "$REVISION"
+          echo "$(git rev-parse HEAD)-$REVISION" > out/portfolio-revision.txt
+      - if: steps.check.outputs.changed
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4.152.0 pages deploy out --project-name yeshua-obi-portfolio --branch main

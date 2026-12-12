@@ -23,7 +23,8 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           if [[ -z "$SANITY_BUILD_TOKEN" || -z "$CLOUDFLARE_API_TOKEN" ]]; then
-            echo "::warning::Configure both SANITY_BUILD_TOKEN and CLOUDFLARE_API_TOKEN in repository Actions secrets."
+            if [[ -z "$SANITY_BUILD_TOKEN" ]]; then echo "::warning::Missing SANITY_BUILD_TOKEN"; fi
+            if [[ -z "$CLOUDFLARE_API_TOKEN" ]]; then echo "::warning::Missing CLOUDFLARE_API_TOKEN"; fi
             if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then exit 1; fi
           else
             echo 'ready=true' >> "$GITHUB_OUTPUT"

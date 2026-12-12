@@ -36,6 +36,12 @@ Drag projects directly in **Projects** using the handle beside the thumbnail. Th
 
 Use **Prioritise in homepage carousel** and **Prioritise in homepage grid** under Publishing to choose projects independently for each section. Choices come first in global priority order; remaining slots fill from other published projects in that same order. With no choices, selection is automatic. The carousel holds up to six. Grid capacity is based on the number of published, complete projects: fewer than six = no grid; 6–8 = three slots; 9–11 = six; 12–17 = nine; 18+ = twelve. This keeps complete rows and reserves projects for Work. If choices exceed capacity, the highest-priority choices display. New projects start unselected and can still be included through automatic backfill. All published projects remain in Work.
 
-Add a project brief and choose **Suggest missing details** from the document actions. This conservative text-only helper proposes missing summary, story and matching existing categories. Review the proposals before applying them to a draft. Assumed fields have a persistent badge and review list. Existing fields and dates/credits are preserved. Image/video analysis requires a separately configured AI provider; no paid AI service is enabled.
+### Project copy
 
-Saving/publishing content in Sanity does not trigger a new deployment yet. This Pages project uses direct uploads; publishing automation requires an authenticated CI or functioning Git-connected Pages project. Rebuild and deploy both website and Studio when their source configuration changes.
+**Suggest missing details** uses the written brief. For an empty summary, **Describe uploaded media** uses Chrome’s on-device multimodal Prompt API. Use a supported desktop installation over HTTPS or localhost. First use may download a model. The action reads up to three distinct cover/gallery images and four frames from the uploaded full film or preview. Audio and external film links are excluded. Check the proposed summary before applying it to the draft. The entire field stays marked as an assumption until you remove `description` from the review list. Review flags are advisory and do not block publication.
+
+### Logo projects
+
+From `cms`, run `node logo-drafts.mjs` with `SANITY_AUTH_TOKEN` to preview the two new records. With a token permitted to create drafts, run `node logo-drafts.mjs --apply`. It skips existing slugs and appends missing drafts after current ranks with both homepage priorities off. Add the cover, alt text, preview, film, summary and story before choosing Published and publishing.
+
+See [Publish from Sanity](../README.md#publish-from-sanity) for the scheduled website deployment and required GitHub secrets.

@@ -30,6 +30,10 @@ try {
   if (previous) git(["fetch", "--no-tags", "origin", branch]);
   git(["read-tree", "--empty"]);
   git(["add", "--all", "--", "."]);
+  // Retain scheduled automation when replacing the static preview.
+  if (previous && git(["ls-tree", previous, ".github/workflows/publish.yml"])) {
+    git(["restore", "--staged", "--source", previous, "--", ".github/workflows/publish.yml"]);
+  }
   const tree = git(["write-tree"]);
   const commit = git(["-c", "user.name=Portfolio Preview", "-c", "user.email=preview@users.noreply.github.com", "commit-tree", tree, ...(previous ? ["-p", previous] : []), "-m", "Publish personal portfolio review"]);
   git(["push", "origin", `${commit}:refs/heads/${branch}`]);

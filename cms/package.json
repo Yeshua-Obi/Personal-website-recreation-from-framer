@@ -7,7 +7,7 @@
     "dev": "sanity dev",
     "build": "sanity build && node prepare-hosting.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --test migration.test.mjs",
+    "test": "node --experimental-strip-types --test *.test.mjs",
     "deploy": "node deploy.mjs",
     "import:check": "node import-content.mjs --dry-run",
     "import:content": "node --env-file-if-exists=.env.local import-content.mjs --apply"
@@ -15,6 +15,7 @@
   "dependencies": {
     "@sanity/client": "8.11.0",
     "@sanity/orderable-document-list": "2.0.28",
+    "lexorank": "1.0.5",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sanity": "6.20.0",

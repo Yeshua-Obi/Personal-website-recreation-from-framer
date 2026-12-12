@@ -1,7 +1,7 @@
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { studioEnvironment } from "./environment";
-import { SuggestDetails } from "./project-suggestions";
+import { SuggestDetails, DescribeMedia } from "./project-suggestions";
 import {orderableDocumentListDeskItem} from "@sanity/orderable-document-list";
 import { schemaTypes } from "./schema";
 
@@ -14,5 +14,5 @@ export default defineConfig({
     S.listItem().title("Profile, images & contact").child(S.document().schemaType("siteSettings").documentId("site-settings")),
   ]) })],
   schema: { types: schemaTypes },
-  document: { actions:(actions,context)=>context.schemaType === "project" ? [...actions,SuggestDetails] : actions, newDocumentOptions: options => options.filter(option => option.templateId !== "siteSettings") },
+  document: { actions:(actions,context)=>context.schemaType === "project" ? [...actions,SuggestDetails,DescribeMedia] : actions, newDocumentOptions: options => options.filter(option => option.templateId !== "siteSettings") },
 });

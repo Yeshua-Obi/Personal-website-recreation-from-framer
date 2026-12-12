@@ -41,7 +41,11 @@ CLOUDFLARE_ACCOUNT_ID=4cc9c7cf9ced4d7ddfbd94fb29a84342 npx wrangler pages deploy
 
 The earlier `yeshua-obi-portfolio-preview.pages.dev` address forwards to this personal-account deployment, preserving paths and query strings. That older project serves redirects only.
 
-Cloudflare's Git integration returned installation error 8000011 during setup. Automatic GitHub deployments are not configured. Direct-upload projects cannot convert to Git integration; resolve that connection and create a separate Git-integrated production project before configuring automatic CMS-triggered builds.
+### Publish from Sanity
+
+The GitHub Actions workflow in `.github/workflows/publish.yml` uses direct upload to the existing Pages project. Confirm that `yeshuaobi.com` points to `yeshua-obi-portfolio` in the personal account before enabling it. Store a Sanity read token in the repository Actions secret `SANITY_BUILD_TOKEN` and a Cloudflare token with Pages Edit for that account in `CLOUDFLARE_API_TOKEN`. Keep both out of Studio and Git.
+
+Install the workflow on the default branch (`gh-pages` at setup). It checks out `main` for production builds. Then run **Publish portfolio** manually for the first deployment. Check that `https://yeshuaobi.com/portfolio-revision.txt` contains the commit and revision hash. The schedule checks every 15 minutes for changes to main or the published profile and projects, including deletions and ordering changes. GitHub may delay jobs or disable inactive schedules. A change during a build stops deployment and the next check retries. Draft edits alone leave the revision unchanged. Studio is deployed separately with `npm --prefix cms run deploy` after its build.
 
 For the future Git-integrated project, connect this repository's `main` branch in Cloudflare Pages:
 
@@ -63,7 +67,7 @@ Project records are in `src/content/projects.json`; site identity and biography 
 
 The CMS connection follows hosting. Preserve project slugs, credits, disclosures, categories, ordering and homepage visibility during import. Use real provider project/dataset IDs and keep write credentials in authenticated CLI/build environments.
 
-The standalone editor and repeatable migration are in [cms/](cms/README.md), configured for the owner's real Sanity project `dntp46vk` and its public `production` dataset. The public website can read published content at build time with `SANITY_PROJECT_ID` and `SANITY_DATASET`, using an optional server-only SANITY_BUILD_TOKEN when anonymous reads do not return content. Keep that credential in secure build settings. Type checks, publication/reader tests and the checksum-verified migration dry run run without provider credentials. The import and editor CORS/deployment are complete. Real CMS content builds successfully. Automatic publishing still requires an authenticated deployment pipeline.
+The standalone editor and repeatable migration are in [cms/](cms/README.md), configured for the owner's real Sanity project `dntp46vk` and its `production` dataset. The public website can read published content at build time with `SANITY_PROJECT_ID` and `SANITY_DATASET`, using an optional server-only SANITY_BUILD_TOKEN when anonymous reads do not return content. Keep that credential in secure build settings. Type checks, publication/reader tests and the checksum-verified migration dry run run without provider credentials. The import and editor CORS/deployment are complete. Real CMS content builds successfully. Automatic publishing requires the Actions secrets above.
 
 ## Review deployment
 

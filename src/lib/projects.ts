@@ -1,3 +1,4 @@
+import films from "../content/films.json";
 import records from "../content/projects.json";
 import type { ProjectCategory } from "./project-categories";
 
@@ -67,8 +68,15 @@ export function selectPublishedProjects(input: readonly Project[]): Project[] {
   });
 }
 
+// Sanity takes precedence once a film has a matching project, including hidden entries.
+export function withPortfolioFilms(projects: Project[], managedSlugs: string[] = []): Project[] {
+  const managed = new Set([...managedSlugs, ...projects.map(project => project.slug)]);
+  const additions = (films as Project[]).filter(film => !managed.has(film.slug));
+  return [...projects, ...selectPublishedProjects(additions)];
+}
+
 export function getPublishedProjects(): Project[] {
-  return selectPublishedProjects(records as Project[]);
+  return withPortfolioFilms(selectPublishedProjects(records as Project[]));
 }
 
 export function selectHomepageProjects(input: readonly Project[]): Project[] {

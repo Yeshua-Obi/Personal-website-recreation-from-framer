@@ -1,7 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import fallbackSite from "../content/site.json";
-import { getPublishedProjects as fallbackProjects, selectHomepageProjects } from "./projects";
+import { getPublishedProjects as fallbackProjects, selectHomepageProjects, withPortfolioFilms } from "./projects";
 import { decodeCmsContent, publishedContentQuery, type PublishedContent } from "./cms-content";
 
 const getContent = cache(async (): Promise<PublishedContent> => {
@@ -17,7 +17,8 @@ const getContent = cache(async (): Promise<PublishedContent> => {
   const response = await fetch(url, token ? {headers:{Authorization:`Bearer ${token}`}} : undefined);
   if (!response.ok) throw new Error(`Published Sanity content could not be read (${response.status}).`);
   const body = await response.json();
-  return decodeCmsContent(body.result);
+  const content = decodeCmsContent(body.result);
+  return { ...content, projects: withPortfolioFilms(content.projects, body.result.managedSlugs) };
 });
 
 export async function getSiteContent() { return (await getContent()).site; }

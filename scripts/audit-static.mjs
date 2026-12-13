@@ -4,9 +4,9 @@ import assert from "node:assert/strict";
 
 const origin = process.env.SITE_URL?.replace(/\/$/, "");
 if (!origin?.startsWith("https://")) throw new Error("Set SITE_URL to the intended production origin for this launch audit.");
-const records = JSON.parse(await readFile("src/content/projects.json", "utf8"));
+const slugs = (await readdir("out/portfolio")).filter(name => name.endsWith(".html")).map(name => name.slice(0, -5));
 const categories = (await readdir("out/portfolio/category")).filter(name => name.endsWith(".html")).map(name => `/portfolio/category/${name.slice(0, -5)}`);
-const routes = ["/", "/about", "/portfolio", "/manual", "/contact", ...categories, ...records.filter(project => project.status === "published").map(project => `/portfolio/${project.slug}`)];
+const routes = ["/", "/about", "/portfolio", "/manual", "/contact", ...categories, ...slugs.map(slug => `/portfolio/${slug}`)];
 const titles = new Set(), descriptions = new Set(), report = [];
 for (const route of routes) {
   const filename = route === "/" ? "out/index.html" : `out${route}.html`;
@@ -22,7 +22,7 @@ for (const route of routes) {
   assert.ok(!html.includes("http://localhost"), `Localhost URL: ${route}`);
   assert.ok(html.includes(`${origin}/social/portfolio-card.png`), `Share image: ${route}`);
   for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(match[1]);
-  for (const match of html.matchAll(/(?:src|href|poster)="(\/(?:images|media|social|_next)\/[^"?]+)[^"]*"/g)) {
+  for (const match of html.matchAll(/(?:src|href|poster)="(\/(?:images|media|films|social|_next)\/[^"?]+)[^"]*"/g)) {
     assert.ok(await stat(path.join("out", match[1])).catch(() => null), `Missing asset ${match[1]} on ${route}`);
   }
   report.push({ route, title, titleLength: title.replace(/&amp;/g, "&").length, htmlBytes: Buffer.byteLength(html) });

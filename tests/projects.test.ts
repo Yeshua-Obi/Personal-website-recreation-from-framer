@@ -40,7 +40,7 @@ test("unroutable slugs and duplicate channels do not become project links", () =
 });
 
 test("the imported portfolio includes 11 complete case studies and rejects PNG sources as video", () => {
-  const published = getPublishedProjects();
+  const published = getPublishedProjects().filter(project => project.sourceUrl);
   assert.equal(published.length, 11);
   assert.equal(published.filter(project => project.video).length, 9);
   for (const project of published) {

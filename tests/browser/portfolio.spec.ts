@@ -1,20 +1,20 @@
 import { expect, test } from "@playwright/test";
 import path from "node:path";
-import projects from "../../src/content/projects.json";
+import { getPublishedProjects, selectHomepageGrid } from "../../src/lib/projects";
 
-const published = projects.filter(project => project.status === "published");
+const published = getPublishedProjects();
 const origin = process.env.SITE_URL?.replace(/\/$/, "");
 
-test("home uses the real identity and keeps 6 distinct home projects and all 11 case studies", async ({ page, request }) => {
+test("home uses the real identity and shows the selected home projects and all case studies", async ({ page, request }) => {
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/");
   await expect(page).toHaveTitle("Yeshua Obi — Brand & Systems Designer in Lagos");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Yeshua\s*Obi\./);
-  await expect(page.locator(".project-grid .project-link")).toHaveCount(6);
+  await expect(page.locator(".project-grid .project-link")).toHaveCount(selectHomepageGrid(published).length);
   await expect(page.locator(".television, .tv-controls, .scanlines")).toHaveCount(0);
   const hrefs = await page.locator(".project-grid .project-link").evaluateAll(nodes => nodes.map(node => node.getAttribute("href")));
-  expect(hrefs).toEqual(published.slice(0,6).map(project => `/portfolio/${project.slug}`));
+  expect(hrefs).toEqual(selectHomepageGrid(published).map(project => `/portfolio/${project.slug}`));
   await expect(page.locator(".work-introduction .eyebrow")).toContainText(`${String(hrefs.length).padStart(2, "0")} projects`);
   for (const project of published) {
     const response = await request.get(`/portfolio/${project.slug}`);
@@ -121,7 +121,7 @@ test("crawler endpoints, social image, old URL redirects and unknown project 404
   expect(sitemap.status()).toBe(200);
   const xml = await sitemap.text();
   if (origin) {
-    expect((xml.match(/<loc>/g) || []).length).toBe(20);
+    expect((xml.match(/<loc>/g) || []).length).toBe(9 + published.length);
     for (const project of published) expect(xml).toContain(`${origin}/portfolio/${project.slug}`);
   } else expect(xml).not.toContain("<loc>");
   const socialImage = await request.get("/opengraph-image");

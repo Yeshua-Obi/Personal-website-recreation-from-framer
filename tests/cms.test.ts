@@ -55,8 +55,12 @@ test("activated website reads only the published perspective without write crede
     return new Response(JSON.stringify({ result: { site, projects: records } }));
   };
   try {
-    assert.equal((await getPublishedProjects()).length, 11);
-    assert.equal((await getHomepageProjects()).length, 11);
+    const published = await getPublishedProjects();
+    assert.deepEqual(published.slice(0, records.length).map(project => project.slug), records.map(project => project.slug));
+    assert.deepEqual(published.slice(records.length).map(project => project.slug), [
+      "mike-adenuga-logo-animation", "institut-francais-abuja-logo-animation",
+    ]);
+    assert.deepEqual(await getHomepageProjects(), published);
     assert.equal((await getSiteContent()).email, site.email);
     globalThis.fetch = async () => new Response("unavailable", { status: 503 });
     await assert.rejects(getPublishedProjects(), /could not be read/);

@@ -17,6 +17,7 @@ export function mediaUrl(source: string): string {
 }
 
 export function previewUrl(source: string): string {
+  if (source.startsWith("/")) return mediaUrl(source);
   const key = new URL(source); key.search = "";
   return localPreviews[key.href] ? `${basePath}${localPreviews[key.href].path}` : mediaUrl(source);
 }

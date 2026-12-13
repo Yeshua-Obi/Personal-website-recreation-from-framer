@@ -30,8 +30,8 @@ test("category previews, full collections, case navigation and browser history w
   await page.goForward();
   await expect(page.locator(".project-category")).toHaveCount(4);
   await page.getByRole("navigation", { name: "Project views", exact: true }).getByRole("link", { name: "All projects", exact: true }).click();
-  await expect(page.locator(".work-page-grid .project-link")).toHaveCount(11);
-  await expect(page.locator(".project-index .index-row")).toHaveCount(11);
+  await expect(page.locator(".work-page-grid .project-link")).toHaveCount(original.length);
+  await expect(page.locator(".project-index .index-row")).toHaveCount(original.length);
   expect(errors).toEqual([]);
 });
 

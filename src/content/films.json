@@ -1,0 +1,28 @@
+[
+  {
+    "slug": "mike-adenuga-logo-animation",
+    "title": "Mike Adenuga — Bull Crest",
+    "category": "Logo Animation",
+    "categories": ["visual-storytelling"],
+    "status": "published",
+    "description": "Two gold bulls emerge from the dark as fine lines trace the centre of Mike Adenuga’s crest. The crown settles into place on a low musical accent.",
+    "content": ["The crest holds still for a beat. A narrow band of light travels from left to right, picking out the edges of the gold as a short run of chimes follows it across the stereo field."],
+    "services": ["Logo animation", "Sound design"],
+    "image": "/films/crest.webp",
+    "video": "/films/crest-preview.mp4",
+    "film": "/films/crest.mp4"
+  },
+  {
+    "slug": "institut-francais-abuja-logo-animation",
+    "title": "Institut Français Abuja",
+    "category": "Logo Animation",
+    "categories": ["visual-storytelling"],
+    "status": "published",
+    "description": "Black strokes gather into the Institut Français wordmark, one line at a time. The lighter Abuja lettering completes the lockup.",
+    "content": ["Short mallet notes follow the rhythm of the letterforms. A bright sweep crosses the type on an angle before the whole mark draws back into the white space."],
+    "services": ["Logo animation", "Sound design"],
+    "image": "/films/institut.webp",
+    "video": "/films/institut-preview.mp4",
+    "film": "/films/institut.mp4"
+  }
+]

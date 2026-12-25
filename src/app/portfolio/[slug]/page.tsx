@@ -2,7 +2,7 @@ import { SourceImage } from "@/components/source-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { projectHref, projectSummary } from "@/lib/projects";
+import { nativeGalleryWidth, projectHref, projectSummary } from "@/lib/projects";
 import { getProject, getPublishedProjects } from "@/lib/content";
 import { pageMetadata, projectSchema, breadcrumbSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
@@ -34,7 +34,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       {project.film && <div className="case-film"><video src={mediaUrl(project.film)} poster={image ? imageVariantUrl(image, 1600) : undefined} controls playsInline preload="none" aria-label={`${project.title} project film`} /><p>{project.title} / Film & motion</p></div>}
       {!project.sections?.length && project.content.filter(paragraph => paragraph.trim() && paragraph.trim() !== project.description.trim()).map((paragraph, index) => <section className="case-section" key={`story-${index}`}><p>{paragraph}</p></section>)}
       {project.sections?.map((section, index) => <section className="case-section" key={`${section.heading}-${index}`}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph, p) => <p key={p}>{paragraph}</p>)}</section>)}
-      <div className="case-gallery">{project.gallery?.map((asset, i) => { const src = mediaUrl(asset.src); return <figure key={asset.src}><SourceImage src={src} alt={asset.alt} width={asset.width} height={asset.height} sizes="(max-width: 800px) 95vw, 85vw" loading="lazy" unoptimized={src.startsWith("https:")} /><figcaption>{project.title} / {String(i + 1).padStart(2,"0")}</figcaption></figure>; })}</div>
+      <div className="case-gallery">{project.gallery?.map((asset, i) => {
+        const src = mediaUrl(asset.src);
+        const nativeWidth = nativeGalleryWidth(asset);
+        return <figure key={asset.src} className={nativeWidth ? "case-gallery-native-portrait" : undefined} style={nativeWidth ? { maxWidth: nativeWidth } : undefined}>
+          <SourceImage src={src} alt={asset.alt} width={asset.width} height={asset.height} sizes={nativeWidth ? `(max-width: ${nativeWidth}px) 95vw, ${nativeWidth}px` : "(max-width: 800px) 95vw, 85vw"} loading="lazy" unoptimized={src.startsWith("https:")} />
+          <figcaption>{project.title} / {String(i + 1).padStart(2,"0")}</figcaption>
+        </figure>;
+      })}</div>
     </article>
     <section className="next-project shell"><p className="eyebrow">Next project</p><h2>{next.title}</h2><ActionLink href={projectHref(next.slug)}>View project</ActionLink></section>
     <JsonLd data={projectSchema(project)} /><JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Work", path: "/portfolio" }, { name: project.title, path: projectHref(slug) }])} />

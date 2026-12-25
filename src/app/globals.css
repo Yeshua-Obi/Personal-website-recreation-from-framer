@@ -235,6 +235,13 @@ h1 > .muted, h2 > .muted { color: var(--blue); }
 .case-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 25px; }
 .case-gallery figure { position: relative; margin: 0; min-width: 0; }
 .case-gallery figure:nth-child(3n+1) { grid-column: 1/-1; }
+/* Never stretch small portrait screenshots into a full-width editorial grid. */
+.case-gallery .case-gallery-native-portrait { width: 100%; justify-self: center; align-self: start; }
+@media (min-width: 601px) {
+  /* Center adjacent narrow screenshots as a compact pair with the existing gap. */
+  .case-gallery .case-gallery-native-portrait:nth-child(3n+2):has(+ .case-gallery-native-portrait) { justify-self: end; }
+  .case-gallery .case-gallery-native-portrait:nth-child(3n+3):is(.case-gallery-native-portrait + .case-gallery-native-portrait) { justify-self: start; }
+}
 .case-gallery img { display: block; width: 100%; height: auto; background: #bfc8ce55; }
 .case-gallery figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 12px; }
 .next-project { text-align: left; border-top: 1px solid var(--line); margin-top: 100px; padding: 65px 0 100px; }

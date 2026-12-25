@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { getPublishedProjects, selectPublishedProjects, selectHomepageProjects, projectSummary, type Project } from "../src/lib/projects";
+import { getPublishedProjects, selectPublishedProjects, selectHomepageProjects, projectSummary, nativeGalleryWidth, type Project } from "../src/lib/projects";
 import { getSiteUrl } from "../src/lib/site";
 
 const complete: Project = {
@@ -113,4 +113,12 @@ test('manual choices lead independently, backfill automatically and retain prior
  const invalid=[...input,{...complete,slug:'draft-choice',status:'draft' as const,showInCarousel:true,showInHomeGrid:true}];
  assert.deepEqual(selectHeroProjects(invalid),selectHeroProjects(input));
  assert.deepEqual(selectHomepageGrid(invalid),selectHomepageGrid(input));
+});
+
+test("low-resolution portrait gallery captures retain native width only", () => {
+  for (const height of [844, 1210, 1282]) assert.equal(nativeGalleryWidth({ width: 390, height }), 390);
+  assert.equal(nativeGalleryWidth({ width: 450, height: 950 }), 450);
+  for (const asset of [{ width: 1280, height: 1920 }, { width: 390, height: 200 }, { width: 390, height: 390 }, { width: 0, height: 844 }, { width: NaN, height: 844 }, { width: 390, height: Infinity }]) {
+    assert.equal(nativeGalleryWidth(asset), undefined);
+  }
 });

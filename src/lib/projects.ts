@@ -46,6 +46,15 @@ export function toProjectPreview(project: Project): PreviewProject {
 }
 
 export const projectHref = (slug: string) => `/portfolio/${slug}`;
+// Narrow portrait captures (such as phone UI screenshots) lose legibility when
+// enlarged into the editorial gallery. Preserve the supplied native width.
+// Larger portraits and landscape artwork retain the existing gallery treatment.
+export function nativeGalleryWidth(asset: { width: number; height: number }): number | undefined {
+  return Number.isFinite(asset.width) && Number.isFinite(asset.height)
+    && asset.width > 0 && asset.width <= 480 && asset.height > asset.width * 1.2
+    ? asset.width : undefined;
+}
+
 
 export function projectSummary(project: Project): string {
   const text = project.description.replace(/\s+/g, " ").trim();

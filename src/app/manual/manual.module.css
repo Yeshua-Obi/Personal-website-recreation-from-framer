@@ -33,9 +33,11 @@
   font-size: 21px;
 }
 .steps button:hover { background: var(--ink); color: var(--paper); }
-.screen, .arcade, .sleeve { display: block; width: 100%; aspect-ratio: 16/9; border: 0; background: var(--ink); }
+.screen, .arcade { display: block; width: 100%; aspect-ratio: 16/9; border: 0; background: var(--ink); }
 .arcade {
+  cursor: pointer;
   display: grid;
+  gap: 18px;
   place-content: center;
   justify-items: center;
   background: radial-gradient(ellipse at bottom, #394a67, #18171e 80%);
@@ -43,8 +45,10 @@
   font: 500 clamp(24px, 3vw, 52px) var(--mono);
   letter-spacing: -.07em;
 }
-.arcade svg { width: clamp(130px, 19vw, 300px); transform: rotate(-10deg); }
-.arcade:hover { color: var(--lilac); }
+.arcade small { font: 13px var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+.arcade[data-ready=true] { background: var(--lilac); color: var(--ink); }
+.illustration { display: block; width: 100%; height: auto; margin-top: 30px; }
+.feed { display: block; width: 100%; max-width: 540px; height: 530px; border: none; justify-self: center; }
 .paper {
   background: #f4efe4;
   padding: clamp(28px, 5vw, 78px);
@@ -64,34 +68,10 @@
 .paper summary::-webkit-details-marker, .paper details[open] span:first-child,
 .paper details:not([open]) span:last-child { display: none; }
 .paper cite { display: block; margin-top: 24px; font-size: .8em; }
-.sleeve { display: grid; place-items: center; overflow: hidden; background: linear-gradient(120deg, #c8b6e9, #e4d9f9 55%, #beabdf); }
-.vinyl {
-  width: 49%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: repeating-radial-gradient(#0002 0 1px, transparent 2px 3px),
-    conic-gradient(#141316, #49494e 14%, #151419 24%, #232226 50%, #535256 64%, #151416 76%, #141316);
-  box-shadow: 5px 9px 14px #21152e45;
-}
-.vinyl span {
-  display: grid;
-  place-content: center;
-  width: 36%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--ink) 5%, #e4a679 6%);
-  text-align: center;
-  font: bold clamp(9px, 1vw, 16px)/2.6 var(--mono);
-  transform: rotate(-24deg);
-}
-.photo { position: relative; aspect-ratio: 5/4; }
-.photo img { object-fit: cover; object-position: 50% 43%; }
 @media (max-width: 760px) {
   .worlds article, .worlds article:nth-of-type(even) { grid-template-columns: 1fr; gap: 20px; }
   .worlds article:nth-of-type(even) > :first-child { grid-area: auto; }
   .worlds nav { gap: 4px 18px; }
   .worlds p { font-size: 15px; }
-  .photo { aspect-ratio: 4/5; }
+  .feed { height: 440px; }
 }

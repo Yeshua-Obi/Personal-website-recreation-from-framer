@@ -1,58 +1,73 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ActionLink } from "@/components/site-ui";
-import { SourceImage } from "@/components/source-image";
+import { mediaUrl } from "@/lib/media";
 import styles from "./manual.module.css";
 
-type Clip = { id: string; title: string };
-type Look = { src: string; caption: string };
+function ReactionGame() {
+  const [status, setStatus] = useState("Tap to start");
+  const [ready, setReady] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  const start = useRef(0);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
-function Steps({ count, index, select, label }: {
-  count: number; index: number; select: (index: number) => void; label: string;
-}) {
-  if (count < 2) return null;
-  return <div className={styles.steps}>
-    <span aria-live="polite">{String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
-    <button aria-label={`Previous ${label}`} onClick={() => select((index + count - 1) % count)}>←</button>
-    <button aria-label={`Next ${label}`} onClick={() => select((index + 1) % count)}>→</button>
-  </div>;
+  function play() {
+    if (ready) {
+      setStatus(Math.round(performance.now() - start.current) + " ms · Play again");
+      setReady(false);
+    } else if (timer.current !== undefined) {
+      clearTimeout(timer.current);
+      timer.current = undefined;
+      setStatus("Too soon · Try again");
+    } else {
+      setStatus("Wait for GO");
+      timer.current = window.setTimeout(() => {
+        timer.current = undefined;
+        start.current = performance.now();
+        setReady(true);
+        setStatus("GO!");
+      }, 1200 + Math.random() * 2600);
+    }
+  }
+
+  return <button type="button" className={styles.arcade} data-ready={ready} onClick={play}>
+    <small>Reaction time</small>
+    <span aria-live="polite">{status}</span>
+  </button>;
 }
 
-export function Gaming({ clips }: { clips: Clip[] }) {
-  const [index, select] = useState(0);
-  const clip = clips[index];
-  const channel = "https://www.youtube.com/@J_TheObi";
+export function Gaming({ playlist }: { playlist: string | null }) {
   return <div>
-    {clip ? <iframe className={styles.screen} key={clip.id} title={clip.title}
-      src={`https://www.youtube-nocookie.com/embed/${clip.id}`}
+    {playlist ? <iframe className={styles.screen} title="Theobi gaming uploads"
+      src={`https://www.youtube-nocookie.com/embed/videoseries?list=${playlist}`}
       loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
-      : <a href={channel} className={styles.arcade}>
-        <svg viewBox="0 0 240 150" fill="none" stroke="currentColor" strokeWidth="5" aria-hidden="true">
-          <path d="M111 37C91 2 154 30 138 0M78 40C50 31 33 50 25 88S26 148 52 126L77 103H163L188 126C214 148 223 126 215 88S190 31 162 40Z" fill="var(--ink)" />
-          <path d="M53 73H87M70 56V90" strokeWidth="10"/>
-          <circle cx="161" cy="82" r="8" fill="var(--teal)"/><circle cx="183" cy="64" r="8" fill="var(--lilac)"/>
-          <path d="M105 86H115M125 86H135"/>
-        </svg>
-        <span>Theobi ↗</span>
-      </a>}
+      : <ReactionGame />}
     <div className={styles.controls}>
-      <ActionLink href={channel}>@J_TheObi</ActionLink>
-      <Steps count={clips.length} index={index} select={select} label="clip" />
+      <ActionLink href="https://www.youtube.com/@J_TheObi">Watch @J_TheObi on YouTube</ActionLink>
     </div>
   </div>;
 }
 
-export function Journal({ looks }: { looks: Look[] }) {
+const films = [
+  { slug: "crest", title: "Mike Adenuga — Bull Crest" },
+  { slug: "institut", title: "Institut Français Abuja" },
+];
+
+export function Scores() {
   const [index, select] = useState(0);
-  const look = looks[index];
-  return <figure>
-    <div className={styles.photo}>
-      <SourceImage src={look.src} alt={look.caption} fill sizes="(max-width: 760px) 90vw, 44vw" />
+  const film = films[index];
+  return <div>
+    <video key={film.slug} className={styles.screen} controls playsInline preload="none"
+      aria-label={film.title} poster={mediaUrl(`/films/${film.slug}.webp`)}
+      src={mediaUrl(`/films/${film.slug}.mp4`)} />
+    <div className={styles.controls}>
+      <span aria-live="polite">{film.title}</span>
+      <div className={styles.steps}>
+        <button aria-label="Previous score" onClick={() => select((index + films.length - 1) % films.length)}>←</button>
+        {index + 1} / {films.length}
+        <button aria-label="Next score" onClick={() => select((index + 1) % films.length)}>→</button>
+      </div>
     </div>
-    <figcaption className={styles.controls}>
-      <span className="handwritten">{look.caption}</span>
-      <Steps count={looks.length} index={index} select={select} label="look" />
-    </figcaption>
-  </figure>;
+  </div>;
 }

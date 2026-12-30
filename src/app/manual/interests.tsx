@@ -10,7 +10,10 @@ import { mediaUrl } from "@/lib/media";
 
 export async function PersonalInterests() {
   const playlist = await uploadsPlaylist();
-  const performance = existsSync("public/manual/guitar.mp4") ? mediaUrl("/manual/guitar.mp4") : undefined;
+  const performances = [
+    ...(existsSync("public/manual/guitar.mp4") ? [{ src: mediaUrl("/manual/guitar.mp4"), title: "Voice and guitar", caption: "Yeshua Obi — voice and guitar" }] : []),
+    { src: "https://cdn.sanity.io/files/dntp46vk/production/cc5fc2150714d7ec0da6094340c92e3bab64bbf2.mp4", title: "Morning", caption: "Morning — Yeshua Obi, voice and guitar (illustrated recording)" },
+  ];
   const cover = "https://cdn-images.dzcdn.net/images/cover/57c1ee5810247893a3fc33500c08d5b8/1000x1000-000000-80-0-0.jpg";
   return <div className={styles.worlds}>
     <nav aria-label="Personal interests">
@@ -47,7 +50,7 @@ export async function PersonalInterests() {
         <h3>That part of the song.</h3>
         <p>Sometimes I’ll play a song again for a few seconds of it. A change in the drums, a voice coming in early, the pause before everything comes back.</p>
       </div>
-      <MusicSlides performance={performance}>
+      <MusicSlides performances={performances}>
         <RecordSleeve cover={cover} />
         <figcaption className={styles.caption}><span>Asake — Work of Art</span><span>2023</span></figcaption>
       </MusicSlides>

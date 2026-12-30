@@ -19,9 +19,10 @@ for (const width of [360, 1280]) {
     await photo.scrollIntoViewIfNeeded();
     await expect.poll(() => photo.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await expect(page.locator("#music video[autoplay], #fashion iframe")).toHaveCount(0);
-    const performance = page.locator("#music video");
+    const performance = page.locator("#music video").first();
     if (await performance.count()) {
       await performance.scrollIntoViewIfNeeded();
+      await page.getByRole("button", { name: "Pause music slideshow" }).click();
       await expect(performance).toBeVisible();
       await performance.evaluate(el => (el as HTMLVideoElement).play());
       await page.getByRole("button", { name: "Next music slide" }).click();
@@ -73,6 +74,8 @@ for (const touch of [false, true]) {
     const page = await browser.newPage({ hasTouch: touch, viewport: { width: touch ? 360 : 1280, height: 820 } });
     await page.goto("/manual");
     const music = page.locator("#music");
+    await music.getByRole("button", { name: "Pause music slideshow" }).click();
+    await music.getByRole("button", { name: "Previous music slide" }).click();
     const sleeve = music.getByRole("button", { name: "Take the record out of its sleeve" });
     if (touch) await sleeve.tap();
     else {

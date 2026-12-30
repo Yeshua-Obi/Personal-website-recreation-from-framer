@@ -59,11 +59,6 @@ export async function PersonalInterests() {
         <h3>Getting dressed.</h3>
         <p>What I enjoy about fashion is how much you can change with so little. The same trousers fall differently over another pair of shoes. Suddenly the whole outfit makes sense.</p>
       </div>
-      <figure>
-        <img className={styles.look} src={mediaUrl("/manual/getting-dressed.webp")} width="1536" height="1024"
-          loading="lazy" alt="A fashion study of Yeshua in a chocolate suede jacket, ivory pleated trousers and burgundy loafers." />
-        <figcaption className={styles.caption}><span>Suede, pleats &amp; loafers</span><span>AI-assisted portrait</span></figcaption>
-      </figure>
     </article>
   </div>;
 }

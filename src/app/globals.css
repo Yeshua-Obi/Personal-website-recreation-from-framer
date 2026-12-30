@@ -191,9 +191,15 @@ h1 > .muted, h2 > .muted { color: var(--blue); }
 .about-philosophy > .eyebrow { margin: 0; }
 .about-philosophy h2 { font-weight: 400; font-size: clamp(35px, 4.4vw, 64px); line-height: 1.06; letter-spacing: -.05em; margin: 0; }
 .about-philosophy > div { grid-column: 2; columns: 2; column-gap: 40px; }
+@media (min-width: 901px) {
+  /* Align just the heading to the fourth column of the biography grid. */
+  .about-philosophy > .eyebrow { grid-area: 1 / 1; justify-self: start; }
+  .about-philosophy h2 { grid-area: 1 / 1 / 2 / -1; margin-left: calc(25% + 9px); }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .about-philosophy h2 { margin-left: calc(25% + 6px); }
+}
 .about-philosophy > div p { break-inside: avoid; }
-.about-philosophy a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--blue); }
-.about-philosophy a:hover { color: var(--blue-ink); }
 .about-philosophy p:not(.eyebrow) { font-size: 13px; line-height: 1.9; margin: 0 0 20px; }
 .resume-section { padding: 40px 0; }
 .resume-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 100px; padding: 35px 0; border-top: 1px solid var(--line); }

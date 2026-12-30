@@ -45,7 +45,8 @@ for (const width of [360, 1280]) {
       await expect(fashion.locator("figcaption")).toContainText(name);
       await expect(fashion.locator("img")).toHaveAttribute("src", /\.png$/);
       await expect(fashion.locator("img")).toHaveCSS("filter", /look-detail/);
-      expect(await fashion.locator("img").evaluate(img => img.clientWidth)).toBeLessThanOrEqual(680);
+      expect(await fashion.locator("img").evaluate(img => img.clientWidth)).toBeLessThanOrEqual(480);
+      expect(await fashion.locator("img").evaluate(img => img.clientHeight / innerHeight)).toBeLessThanOrEqual(.66);
     }
     await nextLook.press("ArrowLeft");
     await expect(fashion.locator("figcaption")).toContainText("Tailoring");

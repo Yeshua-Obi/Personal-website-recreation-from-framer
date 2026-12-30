@@ -6,6 +6,15 @@ for (const width of [360, 1280]) {
     await page.goto("/about");
     await expect(page.locator("main")).not.toContainText("child in the playground");
     await expect(page.locator(".about-philosophy")).toContainText("Care makes the work.");
+    const philosophy = page.locator(".about-philosophy");
+    await expect(philosophy).not.toContainText("Eko Drive");
+    if (width > 900) {
+      const heading = await philosophy.locator("h2").boundingBox();
+      const bio = await page.locator(".about-bio").boundingBox();
+      const body = await philosophy.locator("div").boundingBox();
+      expect(heading!.x).toBeCloseTo(bio!.x, 1);
+      expect(body!.x).toBeGreaterThan(heading!.x);
+    }
     const section = page.locator('section[aria-labelledby="experience-title"]');
     const older = section.getByRole("button", { name: /Older/ });
     await expect(section.locator("article")).toHaveCount(5);

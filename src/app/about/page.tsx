@@ -18,8 +18,8 @@ const practice: (Entry & { match: RegExp })[] = [
     description: "I built a guide around LiftMe’s existing logo and designed editable templates for posts, stories and video. The team also got four weeks of launch artwork and captions.",
   },
   {
-    title: "Isi — The Good Question", role: "UX portfolio design", date: "2026-12-23", match: /\bisi\b|the good question/i,
-    description: "I designed Isi’s research portfolio in Figma, from the first wireframes to the final layouts. Each case study gives the reader a way to follow her thinking from the question she asked to what she found.",
+    title: "The Good Question", role: "UX portfolio design", date: "2026-12-23", match: /the good question/i,
+    description: "I designed a UX research portfolio in Figma, from wireframes to final layouts. I structured each case study around the research question, methods and findings.",
   },
   {
     title: "C.S. Construction", role: "Company profile & presentation design", date: "2026-12-16", match: /c[.\s]*s[.\s]*construction/i,

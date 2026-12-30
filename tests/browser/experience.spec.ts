@@ -34,7 +34,7 @@ for (const width of [360, 1280]) {
     await section.getByRole("button", { name: "Page 1", exact: true }).click();
     await expect(section.locator("h3").first()).toHaveText(titles[0]);
     await expect(section.getByRole("button", { name: /Newer/ })).toBeDisabled();
-    for (const title of ["LiftMe", "Isi — The Good Question", "C.S. Construction", "Eko Drive", "Lagos Sunset Drive", "ECAD"]) {
+    for (const title of ["LiftMe", "The Good Question", "C.S. Construction", "Eko Drive", "Lagos Sunset Drive", "ECAD"]) {
       expect(titles.filter(text => text.includes(title))).toHaveLength(1);
     }
   });

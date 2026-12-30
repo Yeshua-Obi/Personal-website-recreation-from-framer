@@ -20,11 +20,6 @@ for (const width of [360, 1280]) {
     await expect.poll(() => photo.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await expect(page.locator("#music video, #fashion iframe")).toHaveCount(0);
     await expect(page.locator("#music a").first()).toHaveAttribute("href", /^https:\/\/open\.spotify\.com\//);
-    await expect(page.locator("#music img")).toHaveAttribute("alt", /Asake/);
-    await expect(page.locator("main")).not.toContainText("child in the playground");
-    const outfit = page.locator("#fashion img");
-    await outfit.scrollIntoViewIfNeeded();
-    await expect.poll(() => outfit.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
 }

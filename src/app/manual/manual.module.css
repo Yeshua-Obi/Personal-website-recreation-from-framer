@@ -1,4 +1,4 @@
-.worlds nav, .controls, .steps {
+.worlds nav, .controls, .caption {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -22,17 +22,6 @@
 .worlds h3 { font: 400 clamp(38px, 4.4vw, 68px)/1.03 var(--sans); letter-spacing: -.058em; margin: 22px 0; text-wrap: balance; }
 .worlds p { font-size: 16px; line-height: 1.85; max-width: 42ch; }
 .controls { justify-content: space-between; margin-top: 18px; }
-.steps button {
-  cursor: pointer;
-  border: 1px solid var(--ink);
-  border-radius: 50%;
-  width: 46px;
-  height: 46px;
-  color: inherit;
-  background: transparent;
-  font-size: 21px;
-}
-.steps button:hover { background: var(--ink); color: var(--paper); }
 .screen, .arcade { display: block; width: 100%; aspect-ratio: 16/9; border: 0; background: var(--ink); }
 .arcade {
   cursor: pointer;
@@ -48,7 +37,46 @@
 .arcade small { font: 13px var(--mono); text-transform: uppercase; letter-spacing: .12em; }
 .arcade[data-ready=true] { background: var(--lilac); color: var(--ink); }
 .illustration { display: block; width: 100%; height: auto; margin-top: 30px; }
-.feed { display: block; width: 100%; max-width: 540px; height: 530px; border: none; justify-self: center; }
+.caption { justify-content: space-between; margin-top: 16px; font-size: 12px; }
+.look { display: block; width: 100%; height: auto; }
+.record {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  background: #e8dfce;
+  padding: 7% 0 7% 11%;
+  overflow: hidden;
+}
+.record::before {
+  content: "";
+  position: absolute;
+  width: 50%;
+  aspect-ratio: 1;
+  top: 12.5%;
+  right: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #161415 1%, #cd722d 1.2% 15%, transparent 15.5%),
+    repeating-radial-gradient(#0003 0 1px, transparent 1px 3px),
+    conic-gradient(#141313, #565354 18%, #161515 26%, #111 55%, #494747 68%, #171515 82%);
+  box-shadow: 3px 8px 16px #24180642;
+  transition: transform .4s ease;
+}
+.record > * {
+  width: 60%;
+  height: auto;
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  color: var(--paper);
+  background: #713722;
+  font: italic clamp(22px, 4vw, 54px)/1.1 Georgia, serif;
+  box-shadow: 4px 10px 22px #2418064d;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .record:hover::before, .record:focus-visible::before { transform: translateX(9%) rotate(20deg); }
+}
 .paper {
   background: #f4efe4;
   padding: clamp(28px, 5vw, 78px);
@@ -73,5 +101,6 @@
   .worlds article:nth-of-type(even) > :first-child { grid-area: auto; }
   .worlds nav { gap: 4px 18px; }
   .worlds p { font-size: 15px; }
-  .feed { height: 440px; }
+  .look { aspect-ratio: 4/5; object-fit: cover; object-position: 56% center; }
+  .caption { font-size: 11px; gap: 6px; }
 }

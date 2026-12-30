@@ -1,11 +1,14 @@
 import { ActionLink } from "@/components/site-ui";
-import { Gaming, Scores } from "./collection";
+import { Gaming } from "./collection";
 import styles from "./manual.module.css";
 
+import { albumCover } from "./album";
 import { uploadsPlaylist } from "./channel";
 import { mediaUrl } from "@/lib/media";
 
 export async function PersonalInterests() {
+  const [cover, playlist] = await Promise.all([albumCover(), uploadsPlaylist()]);
+  const spotify = "https://open.spotify.com/search/Asake%20Work%20Of%20Art/albums";
   return <div className={styles.worlds}>
     <nav aria-label="Personal interests">
       {["Gaming", "Writing", "Music", "Fashion"].map(name =>
@@ -17,7 +20,7 @@ export async function PersonalInterests() {
         <h3>One more round.</h3>
         <p>I love gaming for those little moments when the controls finally click. A few minutes ago I was thinking about which button to press. Now I’m in the world.</p>
       </div>
-      <Gaming playlist={await uploadsPlaylist()} />
+      <Gaming playlist={playlist} />
     </article>
     <article id="writing">
       <div>
@@ -40,19 +43,27 @@ export async function PersonalInterests() {
         <span className="eyebrow">03 / Music</span>
         <h3>That part of the song.</h3>
         <p>Sometimes I’ll play a song again for a few seconds of it. A change in the drums, a voice coming in early, the pause before everything comes back.</p>
-        <p>Here are two of my logo films. Listen for the chimes in the first and the little mallet notes in the second.</p>
+        <ActionLink href={spotify}>Find Work of Art on Spotify</ActionLink>
       </div>
-      <Scores />
+      <figure>
+        <a className={styles.record} href={spotify} aria-label="Work of Art by Asake on Spotify">
+          {cover ? <img loading="lazy" width="1000" height="1000" src={cover} alt="Asake — Work of Art album cover" />
+            : <span>Asake<br />Work of Art</span>}
+        </a>
+        <figcaption className={styles.caption}><span>Asake — Work of Art</span><span>2023</span></figcaption>
+      </figure>
     </article>
     <article id="fashion">
       <div>
         <span className="eyebrow">04 / Fashion</span>
         <h3>Getting dressed.</h3>
         <p>What I enjoy about fashion is how much you can change with so little. The same trousers fall differently over another pair of shoes. Suddenly the whole outfit makes sense.</p>
-        <ActionLink href="https://www.instagram.com/yeshuaobi">More on Instagram</ActionLink>
       </div>
-      <iframe className={styles.feed} loading="lazy" title="Yeshua Obi on Instagram"
-        src="https://www.instagram.com/yeshuaobi/embed/" />
+      <figure>
+        <img className={styles.look} src={mediaUrl("/manual/getting-dressed.webp")} width="1536" height="1024"
+          loading="lazy" alt="A fashion study of Yeshua in a chocolate suede jacket, ivory pleated trousers and burgundy loafers." />
+        <figcaption className={styles.caption}><span>Suede, pleats &amp; loafers</span><span>AI-assisted portrait</span></figcaption>
+      </figure>
     </article>
   </div>;
 }

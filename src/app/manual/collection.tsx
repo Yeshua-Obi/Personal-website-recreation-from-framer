@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ActionLink } from "@/components/site-ui";
-import { mediaUrl } from "@/lib/media";
 import styles from "./manual.module.css";
 
 function ReactionGame() {
@@ -45,29 +44,6 @@ export function Gaming({ playlist }: { playlist: string | null }) {
       : <ReactionGame />}
     <div className={styles.controls}>
       <ActionLink href="https://www.youtube.com/@J_TheObi">Watch @J_TheObi on YouTube</ActionLink>
-    </div>
-  </div>;
-}
-
-const films = [
-  { slug: "crest", title: "Mike Adenuga — Bull Crest" },
-  { slug: "institut", title: "Institut Français Abuja" },
-];
-
-export function Scores() {
-  const [index, select] = useState(0);
-  const film = films[index];
-  return <div>
-    <video key={film.slug} className={styles.screen} controls playsInline preload="none"
-      aria-label={film.title} poster={mediaUrl(`/films/${film.slug}.webp`)}
-      src={mediaUrl(`/films/${film.slug}.mp4`)} />
-    <div className={styles.controls}>
-      <span aria-live="polite">{film.title}</span>
-      <div className={styles.steps}>
-        <button aria-label="Previous score" onClick={() => select((index + films.length - 1) % films.length)}>←</button>
-        {index + 1} / {films.length}
-        <button aria-label="Next score" onClick={() => select((index + 1) % films.length)}>→</button>
-      </div>
     </div>
   </div>;
 }

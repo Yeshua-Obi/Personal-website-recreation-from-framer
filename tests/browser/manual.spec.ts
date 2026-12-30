@@ -18,11 +18,11 @@ for (const width of [360, 1280]) {
     const photo = page.locator("#writing img");
     await photo.scrollIntoViewIfNeeded();
     await expect.poll(() => photo.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-    await page.getByRole("button", { name: "Next score" }).click();
-    await expect(page.locator("#music video")).toHaveAttribute("src", "/films/institut.mp4");
-    await page.getByRole("button", { name: "Previous score" }).click();
-    await expect(page.locator("#music video")).toHaveAttribute("src", "/films/crest.mp4");
-    await expect(page.locator("#fashion iframe")).toHaveAttribute("src", "https://www.instagram.com/yeshuaobi/embed/");
+    await expect(page.locator("#music video, #fashion iframe")).toHaveCount(0);
+    await expect(page.locator("#music a").first()).toHaveAttribute("href", /^https:\/\/open\.spotify\.com\//);
+    const outfit = page.locator("#fashion img");
+    await outfit.scrollIntoViewIfNeeded();
+    await expect.poll(() => outfit.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
 }

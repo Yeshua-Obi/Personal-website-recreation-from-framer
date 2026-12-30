@@ -1,3 +1,4 @@
+import { Fashion } from "./fashion";
 import { existsSync } from "node:fs";
 import { MusicSlides } from "./music-slides";
 import { ActionLink } from "@/components/site-ui";
@@ -61,10 +62,7 @@ export async function PersonalInterests() {
         <h3>Getting dressed.</h3>
         <p>What I enjoy about fashion is how much you can change with so little. The same trousers fall differently over another pair of shoes. Suddenly the whole outfit makes sense.</p>
       </div>
-      <figure>
-        <img className={styles.look} src={mediaUrl("/manual/vintage-minimal.webp")} width="1122" height="1402" loading="lazy" alt="Fashion portrait of Yeshua in a black tee, light-wash jeans and high-top Chuck Taylors, seated in a doorway" />
-        <figcaption className={styles.caption}><span>Vintage Minimal</span><span>Look B09</span></figcaption>
-      </figure>
+      <Fashion />
     </article>
   </div>;
 }

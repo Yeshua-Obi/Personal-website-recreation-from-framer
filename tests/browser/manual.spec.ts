@@ -37,7 +37,21 @@ for (const width of [360, 1280]) {
     await expect(page.locator("main")).not.toContainText("child in the playground");
     await expect(page.locator("#music img")).toHaveAttribute("alt", /Asake/);
     const instagram = page.locator(".manual-practice + #instagram");
-    await expect(page.locator("#fashion img")).toHaveAttribute("alt", /Chuck Taylors/);
+    const fashion = page.locator("#fashion");
+    const nextLook = fashion.getByRole("button", { name: "Next look" });
+    await expect(fashion.locator("img")).toHaveAttribute("alt", /denim/);
+    for (const name of ["Off duty", "Utility", "Tailoring", "Denim"]) {
+      await nextLook.click();
+      await expect(fashion.locator("figcaption")).toContainText(name);
+    }
+    await nextLook.press("ArrowLeft");
+    await expect(fashion.locator("figcaption")).toContainText("Tailoring");
+    await fashion.getByRole("button", { name: "Previous look" }).click();
+    await expect(fashion.locator("figcaption")).toContainText("Utility");
+    const look = fashion.locator("img");
+    await look.dispatchEvent("touchstart", { touches: [{ identifier: 1, clientX: 220 }] });
+    await look.dispatchEvent("touchend", { changedTouches: [{ identifier: 1, clientX: 80 }] });
+    await expect(fashion.locator("figcaption")).toContainText("Tailoring");
     const tiles = instagram.locator("a:has(img)");
     await expect(tiles).toHaveCount(10);
     const links = await tiles.evaluateAll(items => items.map(item => item.getAttribute("href")));

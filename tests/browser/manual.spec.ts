@@ -63,3 +63,23 @@ for (const width of [360, 1280]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
 }
+
+for (const touch of [false, true]) {
+  test(`Record slides out and drops before Spotify navigation (touch=${touch})`, async ({ browser }) => {
+    const page = await browser.newPage({ hasTouch: touch, viewport: { width: touch ? 360 : 1280, height: 820 } });
+    await page.route("https://open.spotify.com/**", route => route.fulfill({ body: "Spotify" }));
+    await page.goto("/manual");
+    const sleeve = page.getByRole("link", { name: "Open Work of Art by Asake on Spotify" });
+    const disc = sleeve.locator("span");
+    if (touch) await sleeve.tap();
+    else {
+      await sleeve.hover();
+      await expect.poll(() => disc.evaluate(el => el.getBoundingClientRect().left - el.nextElementSibling!.getBoundingClientRect().right)).toBeGreaterThan(-10);
+      await sleeve.click();
+    }
+    await expect(sleeve).toHaveAttribute("data-dropping", "true");
+    await expect(disc).toHaveCSS("z-index", "2");
+    await expect(page).toHaveURL(/^https:\/\/open\.spotify\.com\//);
+    await page.close();
+  });
+}

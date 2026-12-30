@@ -1,3 +1,5 @@
+import { albumUrl } from "./album";
+import { RecordSleeve } from "./record";
 import { Fashion } from "./fashion";
 import { existsSync } from "node:fs";
 import { MusicSlides } from "./music-slides";
@@ -9,10 +11,9 @@ import { uploadsPlaylist } from "./channel";
 import { mediaUrl } from "@/lib/media";
 
 export async function PersonalInterests() {
-  const playlist = await uploadsPlaylist();
+  const [playlist, spotify] = await Promise.all([uploadsPlaylist(), albumUrl()]);
   const performance = existsSync("public/manual/guitar.mp4") ? mediaUrl("/manual/guitar.mp4") : undefined;
   const cover = "https://cdn-images.dzcdn.net/images/cover/57c1ee5810247893a3fc33500c08d5b8/1000x1000-000000-80-0-0.jpg";
-  const spotify = "https://open.spotify.com/search/Asake%20Work%20Of%20Art/albums";
   return <div className={styles.worlds}>
     <nav aria-label="Personal interests">
       {["Gaming", "Writing", "Music", "Fashion"].map(name =>
@@ -47,12 +48,10 @@ export async function PersonalInterests() {
         <span className="eyebrow">03 / Music</span>
         <h3>That part of the song.</h3>
         <p>Sometimes I’ll play a song again for a few seconds of it. A change in the drums, a voice coming in early, the pause before everything comes back.</p>
-        <ActionLink href={spotify}>Find Work of Art on Spotify</ActionLink>
+        <ActionLink href={spotify}>Open Work of Art on Spotify</ActionLink>
       </div>
       <MusicSlides performance={performance}>
-        <a className={styles.record} href={spotify} aria-label="Work of Art by Asake on Spotify">
-          <img loading="lazy" width="1000" height="1000" src={cover} alt="Asake — Work of Art album cover" />
-        </a>
+        <RecordSleeve href={spotify} cover={cover} />
         <figcaption className={styles.caption}><span>Asake — Work of Art</span><span>2023</span></figcaption>
       </MusicSlides>
     </article>

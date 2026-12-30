@@ -23,8 +23,15 @@ for (const width of [360, 1280]) {
     await expect(page.locator("main")).not.toContainText("child in the playground");
     await expect(page.locator("#music img")).toHaveAttribute("alt", /Asake/);
     const instagram = page.locator(".manual-practice + #instagram");
-    await expect(instagram.locator("iframe")).toHaveAttribute("src", "https://www.instagram.com/yeshuaobi/embed/");
-    await expect(instagram.locator("a")).toHaveAttribute("href", "https://www.instagram.com/yeshuaobi/");
+    await expect(page.locator("#fashion img")).toHaveAttribute("alt", /Table Mountain/);
+    const tiles = instagram.locator("a:has(img)");
+    await expect(tiles).toHaveCount(10);
+    const links = await tiles.evaluateAll(items => items.map(item => item.getAttribute("href")));
+    expect(new Set(links).size).toBe(10);
+    expect(links.every(link => link?.match(/^https:\/\/www\.instagram\.com\/(p|reel)\//))).toBeTruthy();
+    const columns = await tiles.evaluateAll(items => new Set(items.map(item => item.getBoundingClientRect().left)).size);
+    expect(columns).toBe(width === 360 ? 2 : 5);
+    await expect(instagram.getByText("See more @yeshuaobi").locator("..")).toHaveAttribute("href", "https://www.instagram.com/yeshuaobi/");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
 }

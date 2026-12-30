@@ -98,17 +98,18 @@
 .paper cite { display: block; margin-top: 24px; font-size: .8em; }
 .social {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  align-items: center;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(5px, 1vw, 14px);
+  margin-bottom: 28px;
 }
-.social p { max-width: 18ch; font-size: clamp(28px, 3.5vw, 54px); line-height: 1.12; margin: 0 0 32px; }
-.feed { width: 100%; max-width: 540px; height: 540px; border: none; justify-self: center; }
+.social a { overflow: hidden; background: var(--line); }
+.social img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+@media (prefers-reduced-motion: no-preference) {
+  .social img { transition: transform .35s ease; }
+  .social a:is(:hover, :focus-visible) img { transform: scale(1.04); }
+}
 @media (max-width: 760px) {
-  .social { grid-template-columns: minmax(0, 1fr); }
-  .social > div { grid-row: 2; }
-  .social p { display: none; }
-  .feed { height: clamp(410px, 110vw, 540px); }
+  .social { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .worlds article, .worlds article:nth-of-type(even) { grid-template-columns: 1fr; gap: 20px; }
   .worlds article:nth-of-type(even) > :first-child { grid-area: auto; }
   .worlds nav { gap: 4px 18px; }

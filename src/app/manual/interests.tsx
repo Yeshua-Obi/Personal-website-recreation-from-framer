@@ -58,6 +58,10 @@ export async function PersonalInterests() {
         <h3>Getting dressed.</h3>
         <p>What I enjoy about fashion is how much you can change with so little. The same trousers fall differently over another pair of shoes. Suddenly the whole outfit makes sense.</p>
       </div>
+      <figure>
+        <img className={styles.look} src="https://cdn.sanity.io/images/dntp46vk/production/33ee3852bf57c4c73f2c231eb9dcf7a9a7ae071f-1440x960.jpg?w=1440&auto=format" width="1440" height="960" loading="lazy" alt="Yeshua in a light overshirt, black tee and loose trousers, arms outstretched in front of Table Mountain" />
+        <figcaption className={styles.caption}><span>Table Mountain</span><span>Cape Town, 2026</span></figcaption>
+      </figure>
     </article>
   </div>;
 }

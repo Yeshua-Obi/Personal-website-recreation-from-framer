@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { MusicSlides } from "./music-slides";
 import { ActionLink } from "@/components/site-ui";
 import { Gaming } from "./collection";
 import styles from "./manual.module.css";
@@ -7,6 +9,7 @@ import { mediaUrl } from "@/lib/media";
 
 export async function PersonalInterests() {
   const playlist = await uploadsPlaylist();
+  const performance = existsSync("public/manual/guitar.mp4") ? mediaUrl("/manual/guitar.mp4") : undefined;
   const cover = "https://cdn-images.dzcdn.net/images/cover/57c1ee5810247893a3fc33500c08d5b8/1000x1000-000000-80-0-0.jpg";
   const spotify = "https://open.spotify.com/search/Asake%20Work%20Of%20Art/albums";
   return <div className={styles.worlds}>
@@ -45,12 +48,12 @@ export async function PersonalInterests() {
         <p>Sometimes I’ll play a song again for a few seconds of it. A change in the drums, a voice coming in early, the pause before everything comes back.</p>
         <ActionLink href={spotify}>Find Work of Art on Spotify</ActionLink>
       </div>
-      <figure>
+      <MusicSlides performance={performance}>
         <a className={styles.record} href={spotify} aria-label="Work of Art by Asake on Spotify">
           <img loading="lazy" width="1000" height="1000" src={cover} alt="Asake — Work of Art album cover" />
         </a>
         <figcaption className={styles.caption}><span>Asake — Work of Art</span><span>2023</span></figcaption>
-      </figure>
+      </MusicSlides>
     </article>
     <article id="fashion">
       <div>
@@ -59,8 +62,8 @@ export async function PersonalInterests() {
         <p>What I enjoy about fashion is how much you can change with so little. The same trousers fall differently over another pair of shoes. Suddenly the whole outfit makes sense.</p>
       </div>
       <figure>
-        <img className={styles.look} src="https://cdn.sanity.io/images/dntp46vk/production/33ee3852bf57c4c73f2c231eb9dcf7a9a7ae071f-1440x960.jpg?w=1440&auto=format" width="1440" height="960" loading="lazy" alt="Yeshua in a light overshirt, black tee and loose trousers, arms outstretched in front of Table Mountain" />
-        <figcaption className={styles.caption}><span>Table Mountain</span><span>Cape Town, 2026</span></figcaption>
+        <img className={styles.look} src={mediaUrl("/manual/vintage-minimal.webp")} width="1122" height="1402" loading="lazy" alt="Fashion portrait of Yeshua in a black tee, light-wash jeans and high-top Chuck Taylors, seated in a doorway" />
+        <figcaption className={styles.caption}><span>Vintage Minimal</span><span>Look B09</span></figcaption>
       </figure>
     </article>
   </div>;

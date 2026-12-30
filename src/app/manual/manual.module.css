@@ -116,3 +116,17 @@
   .worlds p { font-size: 15px; }
   .caption { font-size: 11px; gap: 6px; }
 }
+
+.slides figure { margin: 0; }
+.slides video { display: block; width: 100%; aspect-ratio: 100 / 67.4; background: #161415; object-fit: contain; }
+.slides button {
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+.slides button:is(:hover, :focus-visible) { background: var(--lilac); }

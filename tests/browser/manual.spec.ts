@@ -18,12 +18,26 @@ for (const width of [360, 1280]) {
     const photo = page.locator("#writing img");
     await photo.scrollIntoViewIfNeeded();
     await expect.poll(() => photo.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-    await expect(page.locator("#music video, #fashion iframe")).toHaveCount(0);
+    await expect(page.locator("#music video[autoplay], #fashion iframe")).toHaveCount(0);
+    const performance = page.locator("#music video");
+    if (await performance.count()) {
+      await performance.scrollIntoViewIfNeeded();
+      await expect(performance).toBeVisible();
+      await performance.evaluate(el => (el as HTMLVideoElement).play());
+      await page.getByRole("button", { name: "Next music slide" }).click();
+      await expect(performance).toBeHidden();
+      expect(await performance.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true);
+      await expect(page.locator("#music img")).toBeVisible();
+      await page.getByRole("button", { name: "Previous music slide" }).click();
+      await expect(performance).toBeVisible();
+    } else {
+      await expect(page.locator("#music button")).toHaveCount(0);
+    }
     await expect(page.locator("#music a").first()).toHaveAttribute("href", /^https:\/\/open\.spotify\.com\//);
     await expect(page.locator("main")).not.toContainText("child in the playground");
     await expect(page.locator("#music img")).toHaveAttribute("alt", /Asake/);
     const instagram = page.locator(".manual-practice + #instagram");
-    await expect(page.locator("#fashion img")).toHaveAttribute("alt", /Table Mountain/);
+    await expect(page.locator("#fashion img")).toHaveAttribute("alt", /Chuck Taylors/);
     const tiles = instagram.locator("a:has(img)");
     await expect(tiles).toHaveCount(10);
     const links = await tiles.evaluateAll(items => items.map(item => item.getAttribute("href")));

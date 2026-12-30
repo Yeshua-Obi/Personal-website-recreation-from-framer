@@ -31,9 +31,9 @@ for (const width of [360, 1280]) {
       await page.getByRole("button", { name: "Previous music slide" }).click();
       await expect(performance).toBeVisible();
     } else {
-      await expect(page.locator("#music button")).toHaveCount(0);
+      await expect(page.locator("#music button[aria-label*=slide]")).toHaveCount(0);
     }
-    await expect(page.locator("#music a").first()).toHaveAttribute("href", /^https:\/\/open\.spotify\.com\//);
+    await expect(page.locator("#music a[href*=spotify]")).toHaveCount(0);
     await expect(page.locator("main")).not.toContainText("child in the playground");
     await expect(page.locator("#music img")).toHaveAttribute("alt", /Asake/);
     const instagram = page.locator(".manual-practice + #instagram");
@@ -65,21 +65,40 @@ for (const width of [360, 1280]) {
 }
 
 for (const touch of [false, true]) {
-  test(`Record slides out and drops before Spotify navigation (touch=${touch})`, async ({ browser }) => {
+  test(`Record lands and plays local audio in place (touch=${touch})`, async ({ browser }) => {
     const page = await browser.newPage({ hasTouch: touch, viewport: { width: touch ? 360 : 1280, height: 820 } });
-    await page.route("https://open.spotify.com/**", route => route.fulfill({ body: "Spotify" }));
     await page.goto("/manual");
-    const sleeve = page.getByRole("link", { name: "Open Work of Art by Asake on Spotify" });
-    const disc = sleeve.locator("span");
+    const music = page.locator("#music");
+    const sleeve = music.getByRole("button", { name: "Take the record out of its sleeve" });
     if (touch) await sleeve.tap();
     else {
       await sleeve.hover();
-      await expect.poll(() => disc.evaluate(el => el.getBoundingClientRect().left - el.nextElementSibling!.getBoundingClientRect().right)).toBeGreaterThan(-10);
+      await expect.poll(() => sleeve.locator("span").evaluate(el => el.getBoundingClientRect().left - el.nextElementSibling!.getBoundingClientRect().right)).toBeGreaterThan(-10);
       await sleeve.click();
     }
-    await expect(sleeve).toHaveAttribute("data-dropping", "true");
-    await expect(disc).toHaveCSS("z-index", "2");
-    await expect(page).toHaveURL(/^https:\/\/open\.spotify\.com\//);
+    const record = music.locator("[data-landed=true]");
+    await expect(record.locator("span")).toHaveCSS("z-index", "2");
+    // Five seconds of silence in a mono PCM WAV container.
+    const wav = Buffer.alloc(80044);
+    wav.write("RIFF");
+    wav.writeUInt32LE(wav.length - 8, 4);
+    wav.write("WAVEfmt ", 8);
+    wav.writeUInt32LE(16, 16);
+    wav.writeUInt16LE(1, 20);
+    wav.writeUInt16LE(1, 22);
+    wav.writeUInt32LE(8000, 24);
+    wav.writeUInt32LE(16000, 28);
+    wav.writeUInt16LE(2, 32);
+    wav.writeUInt16LE(16, 34);
+    wav.write("data", 36);
+    wav.writeUInt32LE(wav.length - 44, 40);
+    await music.locator("input[type=file]").setInputFiles({name:"test.wav", mimeType:"audio/wav", buffer:wav});
+    await expect(record).toHaveAttribute("data-playing", "true");
+    await expect(record.locator("span")).toHaveCSS("animation-play-state", "running, running");
+    await record.click();
+    await expect(record).toHaveAttribute("data-playing", "false");
+    await expect(record.locator("span")).toHaveCSS("animation-play-state", "running, paused");
+    await expect(page).toHaveURL(/manual$/);
     await page.close();
   });
 }

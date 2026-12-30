@@ -2,12 +2,12 @@ import { ActionLink } from "@/components/site-ui";
 import { Gaming } from "./collection";
 import styles from "./manual.module.css";
 
-import { albumCover } from "./album";
 import { uploadsPlaylist } from "./channel";
 import { mediaUrl } from "@/lib/media";
 
 export async function PersonalInterests() {
-  const [cover, playlist] = await Promise.all([albumCover(), uploadsPlaylist()]);
+  const playlist = await uploadsPlaylist();
+  const cover = "https://cdn-images.dzcdn.net/images/cover/57c1ee5810247893a3fc33500c08d5b8/1000x1000-000000-80-0-0.jpg";
   const spotify = "https://open.spotify.com/search/Asake%20Work%20Of%20Art/albums";
   return <div className={styles.worlds}>
     <nav aria-label="Personal interests">
@@ -47,8 +47,7 @@ export async function PersonalInterests() {
       </div>
       <figure>
         <a className={styles.record} href={spotify} aria-label="Work of Art by Asake on Spotify">
-          {cover ? <img loading="lazy" width="1000" height="1000" src={cover} alt="Asake — Work of Art album cover" />
-            : <span>Asake<br />Work of Art</span>}
+          <img loading="lazy" width="1000" height="1000" src={cover} alt="Asake — Work of Art album cover" />
         </a>
         <figcaption className={styles.caption}><span>Asake — Work of Art</span><span>2023</span></figcaption>
       </figure>
@@ -59,6 +58,11 @@ export async function PersonalInterests() {
         <h3>Getting dressed.</h3>
         <p>What I enjoy about fashion is how much you can change with so little. The same trousers fall differently over another pair of shoes. Suddenly the whole outfit makes sense.</p>
       </div>
+      <figure>
+        <img className={styles.look} src={mediaUrl("/manual/layered-casual.webp")} width="1536" height="1024"
+          loading="lazy" alt="Yeshua in a blue overshirt, white tee, stone drawstring trousers and white trainers." />
+        <figcaption className={styles.caption}><span>Layered casual</span><span>AI-assisted portrait</span></figcaption>
+      </figure>
     </article>
   </div>;
 }

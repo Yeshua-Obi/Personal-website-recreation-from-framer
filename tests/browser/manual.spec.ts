@@ -20,6 +20,11 @@ for (const width of [360, 1280]) {
     await expect.poll(() => photo.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await expect(page.locator("#music video, #fashion iframe")).toHaveCount(0);
     await expect(page.locator("#music a").first()).toHaveAttribute("href", /^https:\/\/open\.spotify\.com\//);
+    await expect(page.locator("main")).not.toContainText("child in the playground");
+    await expect(page.locator("#music img")).toHaveAttribute("alt", /Asake/);
+    const instagram = page.locator(".manual-practice + #instagram");
+    await expect(instagram.locator("iframe")).toHaveAttribute("src", "https://www.instagram.com/yeshuaobi/embed/");
+    await expect(instagram.locator("a")).toHaveAttribute("href", "https://www.instagram.com/yeshuaobi/");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
 }

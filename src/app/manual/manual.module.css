@@ -96,11 +96,22 @@
 .paper summary::-webkit-details-marker, .paper details[open] span:first-child,
 .paper details:not([open]) span:last-child { display: none; }
 .paper cite { display: block; margin-top: 24px; font-size: .8em; }
+.social {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.social p { max-width: 18ch; font-size: clamp(28px, 3.5vw, 54px); line-height: 1.12; margin: 0 0 32px; }
+.feed { width: 100%; max-width: 540px; height: 540px; border: none; justify-self: center; }
 @media (max-width: 760px) {
+  .social { grid-template-columns: minmax(0, 1fr); }
+  .social > div { grid-row: 2; }
+  .social p { display: none; }
+  .feed { height: clamp(410px, 110vw, 540px); }
   .worlds article, .worlds article:nth-of-type(even) { grid-template-columns: 1fr; gap: 20px; }
   .worlds article:nth-of-type(even) > :first-child { grid-area: auto; }
   .worlds nav { gap: 4px 18px; }
   .worlds p { font-size: 15px; }
-  .look { aspect-ratio: 4/5; object-fit: cover; object-position: 56% center; }
   .caption { font-size: 11px; gap: 6px; }
 }

@@ -43,6 +43,9 @@ for (const width of [360, 1280]) {
     for (const name of ["Off duty", "Utility", "Tailoring", "Denim"]) {
       await nextLook.click();
       await expect(fashion.locator("figcaption")).toContainText(name);
+      await expect(fashion.locator("img")).toHaveAttribute("src", /\.png$/);
+      await expect(fashion.locator("img")).toHaveCSS("filter", /look-detail/);
+      expect(await fashion.locator("img").evaluate(img => img.clientWidth)).toBeLessThanOrEqual(680);
     }
     await nextLook.press("ArrowLeft");
     await expect(fashion.locator("figcaption")).toContainText("Tailoring");
@@ -98,6 +101,22 @@ for (const touch of [false, true]) {
     await record.click();
     await expect(record).toHaveAttribute("data-playing", "false");
     await expect(record.locator("span")).toHaveCSS("animation-play-state", "running, paused");
+    const sound = music.locator("audio");
+    await sound.evaluate(el => { (el as HTMLAudioElement).currentTime = 2; });
+    await music.getByRole("button", { name: "Play", exact: true }).last().click();
+    await expect(record).toHaveAttribute("data-playing", "true");
+    expect(await sound.evaluate(el => (el as HTMLAudioElement).currentTime)).toBeGreaterThanOrEqual(2);
+    const stop = music.getByRole("button", { name: "Stop" });
+    await stop.click();
+    await expect(sleeve).toHaveAttribute("data-state", "returning");
+    await expect(sleeve).toHaveAttribute("data-state", "stored");
+    expect(await sound.evaluate(el => (el as HTMLAudioElement).currentTime)).toBe(0);
+    expect(await sound.evaluate(el => (el as HTMLAudioElement).paused)).toBe(true);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await sleeve.click();
+    await expect(record).toHaveAttribute("data-playing", "true");
+    await stop.click();
+    await expect(sleeve).toHaveAttribute("data-state", "stored");
     await expect(page).toHaveURL(/manual$/);
     await page.close();
   });

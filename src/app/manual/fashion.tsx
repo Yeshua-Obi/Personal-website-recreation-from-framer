@@ -4,10 +4,10 @@ import { useRef, useState } from "react";
 import styles from "./manual.module.css";
 
 const looks = [
-  { src: "https://cdn.sanity.io/images/dntp46vk/production/9a1023ec83e5f2be89388111a631d639cc5cfca0-688x931.png?auto=format", name: "Denim", alt: "Yeshua mid-stride in a denim jacket, white tee and tailored trousers" },
-  { src: "https://cdn.sanity.io/images/dntp46vk/production/5cf5bc59884c54066e6739cda5d9e776d124c560-733x923.png?auto=format", name: "Off duty", alt: "Yeshua reclining in an armchair in an open shirt, wide trousers and sandals" },
-  { src: "https://cdn.sanity.io/images/dntp46vk/production/4edac42847ae161bb40acc1c40ac14448ad40268-814x931.png?auto=format", name: "Utility", alt: "Yeshua in cargo trousers and high-tops by a concrete column, under editorial lettering" },
-  { src: "https://cdn.sanity.io/images/dntp46vk/production/dd8e318f25a94efe1ae75a3195f4c97ce97779dd-697x928.png?auto=format", name: "Tailoring", alt: "Studio portrait of Yeshua in a draped black suit" },
+  { src: "https://cdn.sanity.io/images/dntp46vk/production/9a1023ec83e5f2be89388111a631d639cc5cfca0-688x931.png", name: "Denim", alt: "Yeshua mid-stride in a denim jacket, white tee and tailored trousers" },
+  { src: "https://cdn.sanity.io/images/dntp46vk/production/5cf5bc59884c54066e6739cda5d9e776d124c560-733x923.png", name: "Off duty", alt: "Yeshua reclining in an armchair in an open shirt, wide trousers and sandals" },
+  { src: "https://cdn.sanity.io/images/dntp46vk/production/4edac42847ae161bb40acc1c40ac14448ad40268-814x931.png", name: "Utility", alt: "Yeshua in cargo trousers and high-tops by a concrete column, under editorial lettering" },
+  { src: "https://cdn.sanity.io/images/dntp46vk/production/dd8e318f25a94efe1ae75a3195f4c97ce97779dd-697x928.png", name: "Tailoring", alt: "Studio portrait of Yeshua in a draped black suit" },
 ];
 
 export function Fashion() {
@@ -26,6 +26,19 @@ export function Fashion() {
           move(event.key === "ArrowLeft" ? -1 : 1);
         }
       }}>
+      <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+        <defs>
+          <filter id="look-detail" colorInterpolationFilters="sRGB">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="1" edgeMode="duplicate" result="soft" />
+            <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.65" k3="-0.65" />
+            <feComponentTransfer>
+              <feFuncR type="gamma" amplitude="1" exponent=".91" offset="0" />
+              <feFuncG type="gamma" amplitude="1" exponent=".91" offset="0" />
+              <feFuncB type="gamma" amplitude="1" exponent=".91" offset="0" />
+            </feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
       <div className={styles.frame} data-look={index}
         onTouchStart={event => { start.current = event.touches.length === 1 ? event.touches[0].clientX : null; }}
         onTouchCancel={() => { start.current = null; }}

@@ -14,7 +14,7 @@ export async function PersonalInterests() {
     ...(existsSync("public/manual/guitar.mp4") ? [{ src: mediaUrl("/manual/guitar.mp4"), title: "Voice and guitar", caption: "Yeshua Obi — voice and guitar" }] : []),
     { src: "https://cdn.sanity.io/files/dntp46vk/production/cc5fc2150714d7ec0da6094340c92e3bab64bbf2.mp4", title: "Morning", caption: "Morning — Yeshua Obi, voice and guitar (illustrated recording)" },
   ];
-  const cover = "https://cdn-images.dzcdn.net/images/cover/57c1ee5810247893a3fc33500c08d5b8/1000x1000-000000-80-0-0.jpg";
+  const cover = "https://cdn.sanity.io/images/dntp46vk/production/2b80f50fd634fcad30109ba1afc68d783c8809cf-1000x1000.jpg";
   return <div className={styles.worlds}>
     <nav aria-label="Personal interests">
       {["Gaming", "Writing", "Music", "Fashion"].map(name =>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMotion } from "@/components/motion";
+import { useEffect, useRef, useState } from "react";
 import styles from "./manual.module.css";
 
 const looks = [
@@ -14,12 +15,30 @@ export function Fashion() {
   const [index, setIndex] = useState(0);
   const start = useRef<number | null>(null);
   const look = looks[index];
+  const gallery = useRef<HTMLElement>(null);
+  const { enabled } = useMotion();
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const cycling = enabled && visible && !paused;
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting && entry.intersectionRatio >= 0.3), { threshold: [0, 0.3] });
+    if (gallery.current) observer.observe(gallery.current);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!cycling) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setIndex(current => (current + 1) % looks.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [cycling]);
   function move(step: number) {
+    setPaused(true);
     setIndex(current => (current + step + looks.length) % looks.length);
   }
 
   return (
-    <figure className={styles.slides} aria-label="Fashion" aria-roledescription="carousel"
+    <figure ref={gallery} className={styles.slides} aria-label="Fashion" aria-roledescription="carousel"
       onKeyDown={event => {
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault();
@@ -52,7 +71,9 @@ export function Fashion() {
       </div>
       <figcaption className={styles.controls}>
         <button type="button" aria-label="Previous look" onClick={() => move(-1)}>←</button>
-        <span aria-live="polite" aria-atomic="true">0{index + 1} / 0{looks.length} · {look.name}</span>
+        <span aria-live={cycling ? "off" : "polite"} aria-atomic="true">0{index + 1} / 0{looks.length} · {look.name}</span>
+        {enabled && <button type="button" aria-label={paused ? "Resume fashion slideshow" : "Pause fashion slideshow"}
+          onClick={() => setPaused(current => !current)}>{paused ? "▶" : "Ⅱ"}</button>}
         <button type="button" aria-label="Next look" onClick={() => move(1)}>→</button>
       </figcaption>
     </figure>

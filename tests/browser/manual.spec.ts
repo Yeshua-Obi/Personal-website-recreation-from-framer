@@ -22,9 +22,7 @@ for (const width of [360, 1280]) {
     const performance = page.locator("#music video").first();
     if (await performance.count()) {
       await performance.scrollIntoViewIfNeeded();
-      await page.getByRole("button", { name: "Pause music slideshow" }).click();
       await expect(performance).toBeVisible();
-      await performance.evaluate(el => (el as HTMLVideoElement).play());
       await page.getByRole("button", { name: "Next music slide" }).click();
       await expect(performance).toBeHidden();
       expect(await performance.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true);
@@ -36,7 +34,6 @@ for (const width of [360, 1280]) {
     }
     await expect(page.locator("#music a[href*=spotify]")).toHaveCount(0);
     await expect(page.locator("main")).not.toContainText("child in the playground");
-    await expect(page.locator("#music img")).toHaveAttribute("alt", /Asake/);
     const instagram = page.locator(".manual-practice + #instagram");
     const fashion = page.locator("#fashion");
     const nextLook = fashion.getByRole("button", { name: "Next look" });
@@ -66,62 +63,5 @@ for (const width of [360, 1280]) {
     expect(columns).toBe(width === 360 ? 2 : 5);
     await expect(instagram.getByText("See more @yeshuaobi").locator("..")).toHaveAttribute("href", "https://www.instagram.com/yeshuaobi/");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-  });
-}
-
-for (const touch of [false, true]) {
-  test(`Record lands and plays local audio in place (touch=${touch})`, async ({ browser }) => {
-    const page = await browser.newPage({ hasTouch: touch, viewport: { width: touch ? 360 : 1280, height: 820 } });
-    await page.goto("/manual");
-    const music = page.locator("#music");
-    await music.getByRole("button", { name: "Pause music slideshow" }).click();
-    await music.getByRole("button", { name: "Previous music slide" }).click();
-    const sleeve = music.getByRole("button", { name: "Take the record out of its sleeve" });
-    if (touch) await sleeve.tap();
-    else {
-      await sleeve.hover();
-      await expect.poll(() => sleeve.locator("span").evaluate(el => el.getBoundingClientRect().left - el.nextElementSibling!.getBoundingClientRect().right)).toBeGreaterThan(-10);
-      await sleeve.click();
-    }
-    const record = music.locator("[data-landed=true]");
-    await expect(record.locator("span")).toHaveCSS("z-index", "2");
-    // Five seconds of silence in a mono PCM WAV container.
-    const wav = Buffer.alloc(80044);
-    wav.write("RIFF");
-    wav.writeUInt32LE(wav.length - 8, 4);
-    wav.write("WAVEfmt ", 8);
-    wav.writeUInt32LE(16, 16);
-    wav.writeUInt16LE(1, 20);
-    wav.writeUInt16LE(1, 22);
-    wav.writeUInt32LE(8000, 24);
-    wav.writeUInt32LE(16000, 28);
-    wav.writeUInt16LE(2, 32);
-    wav.writeUInt16LE(16, 34);
-    wav.write("data", 36);
-    wav.writeUInt32LE(wav.length - 44, 40);
-    await music.locator("input[type=file]").setInputFiles({name:"test.wav", mimeType:"audio/wav", buffer:wav});
-    await expect(record).toHaveAttribute("data-playing", "true");
-    await expect(record.locator("span")).toHaveCSS("animation-play-state", "running, running");
-    await record.click();
-    await expect(record).toHaveAttribute("data-playing", "false");
-    await expect(record.locator("span")).toHaveCSS("animation-play-state", "running, paused");
-    const sound = music.locator("audio");
-    await sound.evaluate(el => { (el as HTMLAudioElement).currentTime = 2; });
-    await music.getByRole("button", { name: "Play", exact: true }).last().click();
-    await expect(record).toHaveAttribute("data-playing", "true");
-    expect(await sound.evaluate(el => (el as HTMLAudioElement).currentTime)).toBeGreaterThanOrEqual(2);
-    const stop = music.getByRole("button", { name: "Stop" });
-    await stop.click();
-    await expect(sleeve).toHaveAttribute("data-state", "returning");
-    await expect(sleeve).toHaveAttribute("data-state", "stored");
-    expect(await sound.evaluate(el => (el as HTMLAudioElement).currentTime)).toBe(0);
-    expect(await sound.evaluate(el => (el as HTMLAudioElement).paused)).toBe(true);
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await sleeve.click();
-    await expect(record).toHaveAttribute("data-playing", "true");
-    await stop.click();
-    await expect(sleeve).toHaveAttribute("data-state", "stored");
-    await expect(page).toHaveURL(/manual$/);
-    await page.close();
   });
 }

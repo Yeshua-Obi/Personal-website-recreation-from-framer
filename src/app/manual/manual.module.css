@@ -115,20 +115,14 @@
   100% { transform: translateX(8%); z-index: 0; }
 }
 @keyframes spin { to { rotate: 1turn; } }
-@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 .record[data-landed=true] img { transform: none; }
 .record[data-landed=true] .vinyl { z-index: 2; transform: rotate(250deg); }
-.player { display: flex; align-items: center; flex-wrap: wrap; gap: 0 16px; font: 13px var(--mono); margin-top: 10px; }
-.player button { background: none; color: var(--ink); padding: 12px 0; border: 0; cursor: pointer; min-height: 44px; }
-.player button:hover { color: var(--blue-ink); }
-.player small { width: 100%; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: no-preference) {
   .record[data-landed=true] .vinyl {
     animation: drop .95s, spin 2s linear .95s infinite;
     animation-play-state: running, paused;
   }
-  .record[data-landed=true]:is([data-empty=true], [data-playing=true]) .vinyl { animation-play-state: running, running; }
-  .player { animation: appear .2s .75s backwards; }
+  .record[data-landed=true][data-motion=true] .vinyl { animation-play-state: running, running; }
 }
 @keyframes sleeve {
   0% { transform: translateX(var(--sleeve, -6%)); }
@@ -184,7 +178,7 @@
 
 .slides figure { margin: 0; }
 .slides video { display: block; width: 100%; aspect-ratio: 100 / 67.4; background: #161415; object-fit: contain; }
-.slides button {
+.slides > .controls > button {
   border: 1px solid var(--line);
   border-radius: 50%;
   width: 44px;
@@ -194,4 +188,4 @@
   font-size: 20px;
   cursor: pointer;
 }
-.slides button:is(:hover, :focus-visible) { background: var(--lilac); }
+.slides > .controls > button:is(:hover, :focus-visible) { background: var(--lilac); }

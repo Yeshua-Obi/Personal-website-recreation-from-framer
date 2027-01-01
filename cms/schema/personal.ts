@@ -45,6 +45,12 @@ export const personalPages = defineType({
     intro("gaming","manual"),intro("writing","manual"),
     {...body("poemOpening"),group:"manual"},{...body("poemEnding"),group:"manual"},
     defineField({name:"illustration",type:"image",group:"manual"}),
+    defineField({name:"morePoems",title:"Additional poems",group:"manual",type:"array",
+      description:"These follow the opening poem. Drag to change their order.",
+      of:[defineArrayMember({name:"poem",type:"object",fields:[
+        line("title"),body("intro","Short introduction"),body("opening","Opening lines"),
+        body("ending","Remaining lines"),image(),line("alt","Illustration description"),
+      ]})]}),
     defineField({name:"interests",group:"manual",type:"array",validation:rule=>rule.required().min(1),
       of:[defineArrayMember({name:"interest",type:"object",fields:[line("number"),line("title"),body("text"),line("link","Link label"),
         defineField({name:"href",type:"url",validation:rule=>rule.required().uri({allowRelative:true,scheme:["https"]})})]})]}),

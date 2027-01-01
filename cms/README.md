@@ -45,3 +45,9 @@ Use **Prioritise in homepage carousel** and **Prioritise in homepage grid** unde
 From `cms`, run `node logo-drafts.mjs` with `SANITY_AUTH_TOKEN` to preview the two new records. With a token permitted to create drafts, run `node logo-drafts.mjs --apply`. It skips existing slugs and appends missing drafts after current ranks with both homepage priorities off. Add the cover, alt text, preview, film, summary and story before choosing Published and publishing.
 
 See [Publish from Sanity](../README.md#publish-from-sanity) for the scheduled website deployment and required GitHub secrets.
+
+## Manual & About
+
+In Music, edit Featured record to change the artist, title, four-digit year, cover and Spotify share link. Use a square cover and paste a link copied from an album or track. A blank link searches Spotify albums by artist and title. The link appears after the visitor takes the record out. Add or reorder performance videos above the record using Performances.
+
+Fashion controls the rotating gallery. Instagram holds up to ten manually selected posts. Writing & interests contains the poem, section introductions and linked cards. About & experience contains the personal story and dated entries without case studies. Use Projects for full case studies. After publishing in Studio, the scheduled portfolio build checks for changes every 15 minutes.

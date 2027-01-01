@@ -4,14 +4,8 @@ import { useMotion } from "@/components/motion";
 import { useEffect, useRef, useState } from "react";
 import styles from "./manual.module.css";
 
-const looks = [
-  { src: "https://cdn.sanity.io/images/dntp46vk/production/9a1023ec83e5f2be89388111a631d639cc5cfca0-688x931.png", name: "Denim", alt: "Yeshua mid-stride in a denim jacket, white tee and tailored trousers" },
-  { src: "https://cdn.sanity.io/images/dntp46vk/production/5cf5bc59884c54066e6739cda5d9e776d124c560-733x923.png", name: "Off duty", alt: "Yeshua reclining in an armchair in an open shirt, wide trousers and sandals" },
-  { src: "https://cdn.sanity.io/images/dntp46vk/production/4edac42847ae161bb40acc1c40ac14448ad40268-814x931.png", name: "Utility", alt: "Yeshua in cargo trousers and high-tops by a concrete column, under editorial lettering" },
-  { src: "https://cdn.sanity.io/images/dntp46vk/production/dd8e318f25a94efe1ae75a3195f4c97ce97779dd-697x928.png", name: "Tailoring", alt: "Studio portrait of Yeshua in a draped black suit" },
-];
 
-export function Fashion() {
+export function Fashion({ looks }: { looks: { src: string; name: string; alt: string }[] }) {
   const [index, setIndex] = useState(0);
   const start = useRef<number | null>(null);
   const look = looks[index];
@@ -19,7 +13,7 @@ export function Fashion() {
   const { enabled } = useMotion();
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
-  const cycling = enabled && visible && !paused;
+  const cycling = looks.length > 1 && enabled && visible && !paused;
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting && entry.intersectionRatio >= 0.3), { threshold: [0, 0.3] });
     if (gallery.current) observer.observe(gallery.current);
@@ -31,7 +25,7 @@ export function Fashion() {
       if (!document.hidden) setIndex(current => (current + 1) % looks.length);
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [cycling]);
+  }, [cycling, looks.length]);
   function move(step: number) {
     setPaused(true);
     setIndex(current => (current + step + looks.length) % looks.length);
@@ -58,7 +52,7 @@ export function Fashion() {
           </filter>
         </defs>
       </svg>
-      <div className={styles.frame} data-look={index}
+      <div className={styles.frame} data-look={look.src.split("/").pop()?.slice(0, 8)}
         onTouchStart={event => { start.current = event.touches.length === 1 ? event.touches[0].clientX : null; }}
         onTouchCancel={() => { start.current = null; }}
         onTouchEnd={event => {
@@ -71,7 +65,7 @@ export function Fashion() {
       </div>
       <figcaption className={styles.controls}>
         <button type="button" aria-label="Previous look" onClick={() => move(-1)}>←</button>
-        <span aria-live={cycling ? "off" : "polite"} aria-atomic="true">0{index + 1} / 0{looks.length} · {look.name}</span>
+        <span aria-live={cycling ? "off" : "polite"} aria-atomic="true">{String(index + 1).padStart(2, "0")} / {String(looks.length).padStart(2, "0")} · {look.name}</span>
         {enabled && <button type="button" aria-label={paused ? "Resume fashion slideshow" : "Pause fashion slideshow"}
           onClick={() => setPaused(current => !current)}>{paused ? "▶" : "Ⅱ"}</button>}
         <button type="button" aria-label="Next look" onClick={() => move(1)}>→</button>

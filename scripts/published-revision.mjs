@@ -8,7 +8,7 @@ const url = new URL(
 url.searchParams.set('perspective', 'published')
 url.searchParams.set(
   'query',
-  '*[_id=="site-settings" || (_type=="project" && status=="published")] | order(_id asc){_id,_rev}',
+  '*[_id in ["site-settings","personal-pages"] || (_type=="project" && status=="published")] | order(_id asc){_id,_rev}',
 )
 const response = await fetch(url, {
   headers: { Authorization: 'Bearer ' + SANITY_BUILD_TOKEN },

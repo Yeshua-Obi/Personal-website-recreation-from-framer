@@ -40,6 +40,13 @@ export function decodeCmsContent(value: unknown): PublishedContent {
 }
 
 export const publishedContentQuery = `{
+  "pages": *[_type=="personalPages" && _id=="personal-pages"][0]{
+    record{artist,title,year,spotify,"cover":cover.asset->url},story,practice,interests,
+    "illustration":illustration.asset->url,gaming,writing,music,fashion,poemOpening,poemEnding,
+    "looks":looks[]{name,alt,"src":image.asset->url},
+    "posts":posts[]{href,alt,"image":image.asset->url + "?w=540&auto=format"},
+    "performances":coalesce(performances[]{caption,title,"src":video.asset->url},[])
+  },
   "managedSlugs": *[_type == "project" && defined(slug.current)].slug.current,
   "site": *[_type == "siteSettings" && _id == "site-settings"][0]{name,displayName,role,tagline,email,phone,intro,biography,about,personalNote,socials[]{label,url},"portrait":portrait.asset->url,"mark":mark.asset->url},
   "projects": *[_type == "project" && status == "published"] | order(orderRank asc, sortOrder asc, slug.current asc){

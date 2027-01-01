@@ -5,7 +5,7 @@ import styles from "./manual.module.css";
 
 type Performance = { src: string; title: string; caption: string };
 
-export function MusicSlides({ performances, children }: { performances: Performance[]; children: ReactNode }) {
+export function MusicSlides({ performances, recordTitle, children }: { performances: Performance[]; recordTitle: string; children: ReactNode }) {
   const count = performances.length + 1;
   const [index, setIndex] = useState(0);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
@@ -42,7 +42,7 @@ export function MusicSlides({ performances, children }: { performances: Performa
         if (event.key === "ArrowRight") move(1);
       }}>
         <button type="button" aria-label="Previous music slide" onClick={() => move(-1)}>←</button>
-        <span aria-live="polite" aria-atomic="true">{String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")} · {album ? "Work of Art" : performances[index].title}</span>
+        <span aria-live="polite" aria-atomic="true">{String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")} · {album ? recordTitle : performances[index].title}</span>
         <button type="button" aria-label="Next music slide" onClick={() => move(1)}>→</button>
       </div>}
     </section>

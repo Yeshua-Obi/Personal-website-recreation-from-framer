@@ -1,0 +1,175 @@
+{
+  "record": {
+    "artist": "Asake",
+    "title": "Work of Art",
+    "year": "2023",
+    "cover": "https://cdn.sanity.io/images/dntp46vk/production/2b80f50fd634fcad30109ba1afc68d783c8809cf-1000x1000.jpg"
+  },
+  "looks": [
+    {
+      "src": "https://cdn.sanity.io/images/dntp46vk/production/9a1023ec83e5f2be89388111a631d639cc5cfca0-688x931.png",
+      "name": "Denim",
+      "alt": "Yeshua mid-stride in a denim jacket, white tee and tailored trousers"
+    },
+    {
+      "src": "https://cdn.sanity.io/images/dntp46vk/production/5cf5bc59884c54066e6739cda5d9e776d124c560-733x923.png",
+      "name": "Off duty",
+      "alt": "Yeshua reclining in an armchair in an open shirt, wide trousers and sandals"
+    },
+    {
+      "src": "https://cdn.sanity.io/images/dntp46vk/production/4edac42847ae161bb40acc1c40ac14448ad40268-814x931.png",
+      "name": "Utility",
+      "alt": "Yeshua in cargo trousers and high-tops by a concrete column, under editorial lettering"
+    },
+    {
+      "src": "https://cdn.sanity.io/images/dntp46vk/production/dd8e318f25a94efe1ae75a3195f4c97ce97779dd-697x928.png",
+      "name": "Tailoring",
+      "alt": "Studio portrait of Yeshua in a draped black suit"
+    }
+  ],
+  "posts": [
+    {
+      "href": "https://www.instagram.com/p/DhYn6lflIzm/",
+      "image": "https://cdn.sanity.io/images/dntp46vk/production/90aa5e7172cc23def6d3b3e65dfd969d7f91c878-1080x1440.jpg?w=540&auto=format",
+      "alt": "Cape Town portrait in a brown hat, round sunglasses and a patterned scarf"
+    },
+    {
+      "href": "https://www.instagram.com/p/DhYge2cIDNQ/",
+      "image": "https://cdn.sanity.io/images/dntp46vk/production/2bcbb4a296f8a97c8ffe564949a143db1f2ac9da-1440x900.jpg?w=540&auto=format",
+      "alt": "Pocket Ledger app"
+    },
+    {
+      "href": "https://www.instagram.com/p/DhQQM6XAP81/",
+      "image": "https://cdn.sanity.io/images/dntp46vk/production/16e9fa8614bf5a11a55b07475e5a5bbdcb1c29b5-1440x1440.jpg?w=540&auto=format",
+      "alt": "From drawing to render"
+    },
+    {
+      "href": "https://www.instagram.com/reel/DhKYve2gCkK/",
+      "image": "https://cdn.sanity.io/images/dntp46vk/production/7deab0a9dc6ea707e5354ad46aa0477f3d9f2b02-540x960.jpg?w=540&auto=format",
+      "alt": "Eko Drive"
+    },
+    {
+      "href": "https://www.instagram.com/p/DhIcWboCKvv/",
+      "image": "https://cdn.sanity.io/images/dntp46vk/production/f9f387dfb05c667966aee081494d55cfdb590303-1440x1440.jpg?w=540&auto=format",
+      "alt": "Same creator, different worlds"
+    },
+    {
+      "href": "https://www.instagram.com/p/DgcE_K8CGZ0/",
+      "image": "https://cdn.sanity.io/images/dntp46vk/production/ee08996a186f60d9c01276229c4aa18476d3a7d0-1440x1800.jpg?w=540&auto=format",
+      "alt": "The Things We Swallow"
+    },
+    {
+      "href": "https://www.instagram.com/p/DgE0z-YiNm4/",
+      "image": "https://cdn.sanity.io/images/dntp46vk/production/a92fc864547d24abccf5d9515c86ff3884f18fd8-1440x960.jpg?w=540&auto=format",
+      "alt": "Looking up through the atrium"
+    },
+    {
+      "href": "https://www.instagram.com/p/DfhCRqCDCoE/",
+      "image": "https://cdn.sanity.io/images/dntp46vk/production/dbf5e8c8af28137c119967bfa14b7083cb78aa82-1440x1800.jpg?w=540&auto=format",
+      "alt": "Designing Through Time"
+    },
+    {
+      "href": "https://www.instagram.com/p/Dc1BXSNDMfu/",
+      "image": "https://cdn.sanity.io/images/dntp46vk/production/7394f3fcece86369af0a1500adeb30b6892e1bed-720x406.jpg?w=540&auto=format",
+      "alt": "Cape Town moving postcard II"
+    },
+    {
+      "href": "https://www.instagram.com/reel/Dc1AfW_s9_k/",
+      "image": "https://cdn.sanity.io/images/dntp46vk/production/3f164158d87c95a7d12dd4f09c76d704af442176-640x1136.jpg?w=540&auto=format",
+      "alt": "Cape Town moving postcard I"
+    }
+  ],
+  "interests": [
+    {
+      "number": "01",
+      "title": "Images that say something.",
+      "text": "Film, motion and visual storytelling are part of my practice too. Rhythm, atmosphere and emotion matter as much as the final frame.",
+      "href": "/portfolio/gentry",
+      "link": "A little visual storytelling"
+    },
+    {
+      "number": "02",
+      "title": "The patterns underneath.",
+      "text": "I studied Botany. Observing relationships, patterns and structure still shapes how I look at a brand, a product or a workflow.",
+      "href": "/about",
+      "link": "The longer story"
+    },
+    {
+      "number": "03",
+      "title": "A different way in.",
+      "text": "AI workflows and creative technology give me more ways to explore an idea. The part I keep coming back to is the thinking: what the idea needs, how it feels, and whether it holds meaning.",
+      "href": "/portfolio/saka",
+      "link": "An experiment in the work"
+    }
+  ],
+  "performances": [
+    {
+      "src": "https://cdn.sanity.io/files/dntp46vk/production/cc5fc2150714d7ec0da6094340c92e3bab64bbf2.mp4",
+      "title": "Morning",
+      "caption": "Morning — Yeshua Obi, voice and guitar (illustrated recording)"
+    }
+  ],
+  "gaming": {
+    "heading": "One more round.",
+    "body": "I love gaming for those little moments when the controls finally click. A few minutes ago I was thinking about which button to press. Now I’m in the world."
+  },
+  "writing": {
+    "heading": "Little Tommy.",
+    "body": "I wrote this one after stumbling on a post."
+  },
+  "music": {
+    "heading": "That part of the song.",
+    "body": "Sometimes I’ll play a song again for a few seconds of it. A change in the drums, a voice coming in early, the pause before everything comes back."
+  },
+  "fashion": {
+    "heading": "Getting dressed.",
+    "body": "What I enjoy about fashion is how much you can change with so little. The same trousers fall differently over another pair of shoes. Suddenly the whole outfit makes sense."
+  },
+  "poemOpening": "Tommy said: \"The grass is glistening, do you see, the smiles on the faces as they dance continuously. The sky looks bluer from their point of view, do you see, the way the wind brushes their faces as they walk on by.\"",
+  "poemEnding": "Little Tommy did not notice the silent tears and subtle cracks. The endearing screeching sounds of broken joints and twisting caps, a forgotten dream to be free from a concept, a facade, a nightmare painted in bright colours and glossy strokes.",
+  "practice": [
+    {
+      "title": "LiftMe",
+      "role": "Brand guidelines & social design",
+      "date": "2026-12-23",
+      "description": "I built a guide around LiftMe’s existing logo and designed editable templates for posts, stories and video. The team also got four weeks of launch artwork and captions."
+    },
+    {
+      "title": "The Good Question",
+      "role": "UX portfolio design",
+      "date": "2026-12-23",
+      "description": "I designed a UX research portfolio in Figma, from wireframes to final layouts. I structured each case study around the research question, methods and findings."
+    },
+    {
+      "title": "C.S. Construction",
+      "role": "Company profile & presentation design",
+      "date": "2026-12-16",
+      "description": "I designed a company profile around photographs of completed buildings. I delivered a PDF for sharing and an editable PowerPoint so the team can add new projects."
+    },
+    {
+      "title": "Eko Drive",
+      "role": "Film editing & sound",
+      "date": "2026-12-20",
+      "href": "https://www.instagram.com/reel/DhKYve2gCkK/",
+      "description": "I cut a 78-second film about cars in Lagos, moving between street-level details and aerial footage."
+    },
+    {
+      "title": "Lagos Sunset Drive",
+      "role": "Game design & development",
+      "date": "2026-12-12",
+      "description": "I built and playtested a browser driving game set in Lagos at sunset."
+    },
+    {
+      "title": "ECAD Design Architects",
+      "role": "Brand & Systems Designer",
+      "date": "2026-10-16",
+      "description": "I designed the website and put together a brand guide and CMS training materials so the studio could publish its own projects."
+    }
+  ],
+  "story": [
+    "I started XAI while I was studying Botany at the University of Lagos. If you’d told me then how much of my working life I’d spend around architects, I’d have had a few questions.",
+    "At Baron Architecture, I’ve led the studio’s brand direction, redesigned its website and made films about the work. I also built the system we use to track projects. I get as curious about how the team works as I do about the buildings we’re working on.",
+    "I’ve always loved taking pictures, especially for myself. Somewhere along the way, it started to feel like work. Looking back at my Cape Town photos, I remembered how much I enjoy capturing a little piece of the world God made.",
+    "I want to grow XAI, photograph more buildings and build tools for other designers. One thing I’m exploring is how AI can help an architect try out different façades without losing the details that make the building theirs."
+  ]
+}

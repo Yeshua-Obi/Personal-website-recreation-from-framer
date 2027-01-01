@@ -1,3 +1,4 @@
+import { personalPages } from "./personal";
 import {orderRankField, orderRankOrdering} from "@sanity/orderable-document-list";
 import { defineArrayMember, defineField, defineType } from "sanity";
 
@@ -92,4 +93,4 @@ const siteSettings = defineType({
   preview: { prepare: () => ({ title: "Profile, images & contact" }) },
 });
 
-export const schemaTypes = [project, siteSettings];
+export const schemaTypes = [project, siteSettings, personalPages];

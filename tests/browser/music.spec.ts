@@ -6,7 +6,11 @@ for (const width of [360, 1685]) {
     await page.goto("/manual#music");
     const section = page.getByRole("region", { name: "Music", exact: true });
     const video = section.locator("video").first();
-    await video.scrollIntoViewIfNeeded();
+    await expect(section.locator("img")).toBeVisible();
+    await expect(section).toContainText("01 / 02 · Work of Art");
+    await expect(page.locator("#music")).toContainText("Right now, I’ve got Work of Art by Asake on repeat.");
+    await expect(video).toBeHidden();
+    await section.getByRole("button", { name: "Next music slide" }).click();
     await expect(video).toBeVisible();
     expect(await video.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true);
     await video.dispatchEvent("ended");

@@ -48,6 +48,6 @@ See [Publish from Sanity](../README.md#publish-from-sanity) for the scheduled we
 
 ## Manual & About
 
-In Music, edit Featured record to change the artist, title, four-digit year, cover and Spotify share link. Use a square cover and paste a link copied from an album or track. A blank link searches Spotify albums by artist and title. The link appears after the visitor takes the record out. Add or reorder performance videos above the record using Performances.
+In Music, edit Featured record to change the artist, title, four-digit year, cover and Spotify share link. Use a square cover and paste a link copied from an album or track. A blank link searches Spotify albums by artist and title. The link appears after the visitor takes the record out. The record always appears first. The closing sentence automatically uses its title and artist. Use Performances to add or reorder the videos that follow.
 
 Fashion controls the rotating gallery. Instagram holds up to ten manually selected posts. Writing & interests contains the poem, section introductions and linked cards. About & experience contains the personal story and dated entries without case studies. Use Projects for full case studies. After publishing in Studio, the scheduled portfolio build checks for changes every 15 minutes.

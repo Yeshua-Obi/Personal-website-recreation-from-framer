@@ -46,6 +46,7 @@ export async function PersonalInterests({ pages }: { pages: PersonalPages }) {
         <span className="eyebrow">03 / Music</span>
         <h3>{pages.music.heading}</h3>
         <p>{pages.music.body}</p>
+        <p>Right now, I’ve got <em>{record.title}</em> by {record.artist} on repeat.</p>
       </div>
       <MusicSlides performances={performances} recordTitle={record.title}>
         <RecordSleeve record={record} />

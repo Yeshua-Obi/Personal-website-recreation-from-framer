@@ -21,9 +21,10 @@ for (const width of [360, 1280]) {
     await expect(page.locator("#music video[autoplay], #fashion iframe")).toHaveCount(0);
     const performance = page.locator("#music video").first();
     if (await performance.count()) {
-      await performance.scrollIntoViewIfNeeded();
-      await expect(performance).toBeVisible();
+      await expect(performance).toBeHidden();
       await page.getByRole("button", { name: "Next music slide" }).click();
+      await expect(performance).toBeVisible();
+      await page.getByRole("button", { name: "Previous music slide" }).click();
       await expect(performance).toBeHidden();
       expect(await performance.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true);
       await expect(page.locator("#music img")).toBeVisible();

@@ -11,9 +11,9 @@ export function Fashion({ looks }: { looks: { src: string; name: string; alt: st
   const look = looks[index];
   const gallery = useRef<HTMLElement>(null);
   const { enabled } = useMotion();
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const [visible, setVisible] = useState(false);
-  const cycling = looks.length > 1 && enabled && visible && !paused;
+  const cycling = looks.length > 1 && enabled && visible && !hovered;
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting && entry.intersectionRatio >= 0.3), { threshold: [0, 0.3] });
     if (gallery.current) observer.observe(gallery.current);
@@ -25,9 +25,8 @@ export function Fashion({ looks }: { looks: { src: string; name: string; alt: st
       if (!document.hidden) setIndex(current => (current + 1) % looks.length);
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [cycling, looks.length]);
+  }, [cycling, looks.length, index]);
   function move(step: number) {
-    setPaused(true);
     setIndex(current => (current + step + looks.length) % looks.length);
   }
 
@@ -53,6 +52,8 @@ export function Fashion({ looks }: { looks: { src: string; name: string; alt: st
         </defs>
       </svg>
       <div className={styles.frame} data-look={look.src.split("/").pop()?.slice(0, 8)}
+        onPointerEnter={event => { if (event.pointerType === "mouse") setHovered(true); }}
+        onPointerLeave={() => setHovered(false)}
         onTouchStart={event => { start.current = event.touches.length === 1 ? event.touches[0].clientX : null; }}
         onTouchCancel={() => { start.current = null; }}
         onTouchEnd={event => {
@@ -66,8 +67,6 @@ export function Fashion({ looks }: { looks: { src: string; name: string; alt: st
       <figcaption className={styles.controls}>
         <button type="button" aria-label="Previous look" onClick={() => move(-1)}>←</button>
         <span aria-live={cycling ? "off" : "polite"} aria-atomic="true">{String(index + 1).padStart(2, "0")} / {String(looks.length).padStart(2, "0")} · {look.name}</span>
-        {enabled && <button type="button" aria-label={paused ? "Resume fashion slideshow" : "Pause fashion slideshow"}
-          onClick={() => setPaused(current => !current)}>{paused ? "▶" : "Ⅱ"}</button>}
         <button type="button" aria-label="Next look" onClick={() => move(1)}>→</button>
       </figcaption>
     </figure>

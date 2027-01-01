@@ -111,7 +111,7 @@
   ],
   "gaming": {
     "heading": "One more round.",
-    "body": "I love gaming for those little moments when the controls finally click. A few minutes ago I was thinking about which button to press. Now I’m in the world."
+    "body": "I play everything from RPGs to shooters and real-time strategy games. Lately, it’s been VALORANT and Battlefield 6. On my own, I love an open world where I can build my character, pick my powers and weapons, and get so caught up in the story that I forget to explore."
   },
   "writing": {
     "heading": "Little Tommy.",
@@ -119,7 +119,7 @@
   },
   "music": {
     "heading": "That part of the song.",
-    "body": "Sometimes I’ll run a song back just to hear the drums change, a voice come in early, or that little pause before everything kicks back in."
+    "body": "Some days I need a song that feels exactly how I feel. Other days, I get lost in the music and come out of it feeling completely different. It’s carried me through some of my hardest days. There’s something almost spiritual about that."
   },
   "fashion": {
     "heading": "Getting dressed.",
@@ -171,5 +171,15 @@
     "At Baron Architecture, I’ve led the studio’s brand direction, redesigned its website and made films about the work. I also built the system we use to track projects. I get as curious about how the team works as I do about the buildings we’re working on.",
     "I’ve always loved taking pictures, especially for myself. Somewhere along the way, it started to feel like work. Looking back at my Cape Town photos, I remembered how much I enjoy capturing a little piece of the world God made.",
     "I want to grow XAI, photograph more buildings and build tools for other designers. One thing I’m exploring is how AI can help an architect try out different façades without losing the details that make the building theirs."
+  ],
+  "morePoems": [
+    {
+      "title": "A Light I Want to See",
+      "intro": "I wrote this after hearing a piano version of “Stuff We Did” from Up.",
+      "opening": "There's a light I want to see\nA song I'd love to hear.\n\nMy lens I would have to change\nMy heart I would have to give.\n\nFor sometimes the light is blinding,\nand sometimes the music frightening.",
+      "ending": "And though my knees tremble\nAnd my mind sinks below the waves\n\nI want to be the branch you hold unto\nIn the jungle of a world\n\nI want to be the light you see\nI want to be the song you listen to.\n\nAnd if my tones fall on deaf ears,\nI will make a ballad to an audience I know not,\nOf the one that gave me my instrument,\nThe one that changed my lens,\nThe one that helped me listen.\n\nOne day I will see that light\nAnd hear that song.\n\nIt pains me now that you might not be there...\nBut it pleases me to know that someone some day will see you the way I see you now and you him....",
+      "alt": "A branch reaches over blue waves as sunlight traces a path across the water.",
+      "image": "/manual/light.webp"
+    }
   ]
 }

@@ -43,6 +43,7 @@ export const publishedContentQuery = `{
   "pages": *[_type=="personalPages" && _id=="personal-pages"][0]{
     record{artist,title,year,spotify,"cover":cover.asset->url},story,practice,interests,
     "illustration":illustration.asset->url,gaming,writing,music,fashion,poemOpening,poemEnding,
+    "morePoems":morePoems[]{title,intro,opening,ending,alt,"image":image.asset->url},
     "looks":looks[]{name,alt,"src":image.asset->url},
     "posts":posts[]{href,alt,"image":image.asset->url + "?w=540&auto=format"},
     "performances":coalesce(performances[]{caption,title,coverTime,"src":video.asset->url},[])

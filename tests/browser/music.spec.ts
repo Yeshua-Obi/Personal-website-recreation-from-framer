@@ -8,7 +8,7 @@ for (const width of [360, 1685]) {
     const video = section.locator("video").first();
     await expect(section.locator("img")).toBeVisible();
     await expect(section).toContainText("01 / 02 · Work of Art");
-    await expect(page.locator("#music")).toContainText("Right now, I’ve got Work of Art by Asake on repeat.");
+    await expect(page.locator("#music")).not.toContainText("on repeat.");
     await expect(video).toHaveCount(0);
     const stage = section.locator("button[data-state]");
     const size = await stage.boundingBox();
@@ -18,18 +18,24 @@ for (const width of [360, 1685]) {
     await expect.poll(() => video.evaluate(el => (el as HTMLVideoElement).readyState)).toBeGreaterThan(1);
     expect((await stage.boundingBox())!.height).toBeCloseTo(size!.height, 0);
     await stage.click();
-    const watch = section.getByRole("button", {name:"Watch video"});
-    await expect(watch).toBeVisible();
-    await expect(section.locator("a")).toHaveCount(0);
-    await watch.click();
-    const player = page.getByRole("dialog", {name:"Morning"});
-    await expect(player.locator("video[controls]")).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(player).toBeHidden();
-    await expect.poll(() => section.locator("video[controls]").evaluate(el => (el as HTMLVideoElement).paused)).toBe(true);
-    await expect(video).toBeVisible();
+    const player = section.locator("audio");
+    const pause = section.getByRole("button", {name:"Pause",exact:true});
+    await expect(pause).toBeVisible();
+    await expect(section.locator("a,dialog")).toHaveCount(0);
+    await expect.poll(() => player.evaluate(el => (el as HTMLAudioElement).currentTime)).toBeGreaterThan(0);
+    await pause.click();
+    await expect(stage).toHaveAttribute("data-playing","false");
+    await section.getByRole("button", {name:"Play",exact:true}).click();
+    await expect(pause).toBeVisible();
+    await stage.click();
+    await expect(stage).toHaveAttribute("data-state","stored");
+    expect(await player.evaluate(el => (el as HTMLAudioElement).paused)).toBe(true);
+    await stage.click();
+    await expect(pause).toBeVisible();
+    const oldAudio = await player.elementHandle();
     const prev = section.getByRole("button", { name: "Previous music slide" });
     await prev.click();
+    await expect.poll(() => oldAudio!.evaluate(el => (el as HTMLAudioElement).paused)).toBe(true);
     const sleeve = section.getByRole("button", { name: "Take the record out of its sleeve" });
     const image = section.locator("img");
     await expect(image).toHaveAttribute("alt", /Asake/);
@@ -59,12 +65,17 @@ for (const width of [360, 1685]) {
   });
 }
 
-test("Fashion rotates while visible and stops after manual navigation", async ({ page }) => {
+test("Fashion pauses on hover and resumes after leaving and navigating", async ({ page }) => {
   await page.goto("/manual#fashion");
   const caption = page.locator("#fashion figcaption");
-  await caption.scrollIntoViewIfNeeded();
+  await page.locator("#fashion img").hover();
+  await expect(caption.locator("button")).toHaveCount(2);
+  const initial = await caption.locator("span").innerText();
+  await page.waitForTimeout(5300);
+  await expect(caption.locator("span")).toHaveText(initial);
+  await page.mouse.move(2,2);
   await expect(caption).toContainText("Off duty", {timeout: 8500});
   await page.getByRole("button", { name: "Next look" }).click();
   await expect(caption).toContainText("Utility");
-  await expect(page.getByRole("button", { name: "Resume fashion slideshow" })).toBeVisible();
+  await expect(caption).toContainText("Tailoring", {timeout: 8500});
 });

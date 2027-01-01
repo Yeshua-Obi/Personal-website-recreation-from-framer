@@ -1,3 +1,4 @@
+import { Writing } from "./writing";
 import { Fashion } from "./fashion";
 import { MusicSlides } from "./music-slides";
 import { Gaming } from "./collection";
@@ -24,28 +25,17 @@ export async function PersonalInterests({ pages }: { pages: PersonalPages }) {
       </div>
       <Gaming playlist={playlist} />
     </article>
-    <article id="writing">
-      <div>
-        <span className="eyebrow">02 / Writing</span>
-        <h3>{pages.writing.heading}</h3>
-        <p>{pages.writing.body}</p>
-        <img className={styles.illustration} src={pages.illustration || mediaUrl("/manual/tommy.webp")} loading="lazy" width="1536" height="1024" alt="A horse watches painted carousel horses at dusk." />
-      </div>
-      <div className={styles.paper}>
-        <blockquote>{pages.poemOpening}</blockquote>
-        <details>
-          <summary><span>Read the rest ↓</span><span>Close poem ↑</span></summary>
-          <blockquote>{pages.poemEnding}</blockquote>
-          <cite>— Yeshua Obi</cite>
-        </details>
-      </div>
-    </article>
+    <Writing poems={[{
+      title: pages.writing.heading, intro: pages.writing.body,
+      opening: pages.poemOpening, ending: pages.poemEnding,
+      image: pages.illustration || mediaUrl("/manual/tommy.webp"),
+      alt: "A horse watches painted carousel horses at dusk.",
+    }, ...(pages.morePoems ?? []).map(poem => ({ ...poem, image: mediaUrl(poem.image) }))]} />
     <article id="music">
       <div>
         <span className="eyebrow">03 / Music</span>
         <h3>{pages.music.heading}</h3>
         <p>{pages.music.body}</p>
-        <p>Right now, I’ve got <em>{record.title}</em> by {record.artist} on repeat.</p>
       </div>
       <MusicSlides performances={performances} record={record} />
     </article>

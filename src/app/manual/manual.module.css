@@ -7,7 +7,7 @@
 }
 .worlds nav { gap: 8px 32px; margin-bottom: 32px; }
 .worlds nav a { padding-block: 14px; }
-.worlds nav a:hover, .paper summary:hover { color: var(--blue-ink); }
+.worlds nav a:hover, .paper button:hover { color: var(--blue-ink); }
 .worlds article {
   display: grid;
   grid-template-columns: 2fr 3fr;
@@ -21,7 +21,8 @@
 .worlds article > * { min-width: 0; margin: 0; }
 .worlds h3 { font: 400 clamp(38px, 4.4vw, 68px)/1.03 var(--sans); letter-spacing: -.058em; margin: 22px 0; text-wrap: balance; }
 .worlds p { font-size: 16px; line-height: 1.85; max-width: 42ch; }
-.controls { justify-content: space-between; margin-top: 18px; }
+.controls { margin-top: 18px; }
+.slides > .controls { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; text-align: center; }
 .screen, .arcade { display: block; width: 100%; aspect-ratio: 16/9; border: 0; background: var(--ink); }
 .arcade {
   cursor: pointer;
@@ -123,7 +124,7 @@
     animation: drop .95s, spin 2s linear .95s infinite;
     animation-play-state: running, paused;
   }
-  .record[data-landed=true][data-motion=true] .vinyl { animation-play-state: running, running; }
+  .record[data-landed=true][data-motion=true][data-playing=true] .vinyl { animation-play-state: running, running; }
 }
 @keyframes sleeve {
   0% { transform: translateX(var(--sleeve, -6%)); }
@@ -143,9 +144,10 @@
   box-shadow: inset 10px 0 22px -20px #55412266, 2px 5px 10px #5541220b;
   font: italic clamp(21px, 2vw, 32px)/1.5 Georgia, serif;
 }
-.paper blockquote { margin: 0; }
-.paper summary {
-  list-style: none;
+.paper blockquote { margin: 0; white-space: pre-line; }
+.paper blockquote + blockquote { margin-top: 1em; }
+.paper button {
+  color: inherit; background: none; border: none; padding: 0;
   cursor: pointer;
   padding-block: 16px;
   margin-top: 12px;
@@ -153,8 +155,6 @@
   text-decoration: underline var(--blue) 2px;
   text-underline-offset: 7px;
 }
-.paper summary::-webkit-details-marker, .paper details[open] span:first-child,
-.paper details:not([open]) span:last-child { display: none; }
 .paper cite { display: block; margin-top: 24px; font-size: .8em; }
 .social {
   display: grid;
@@ -194,11 +194,6 @@
 }
 @keyframes swapSleeve { from { opacity: 0; translate: 0 6px; } }
 .caption button.listen { padding: 0; border: 0; background: transparent; font: inherit; cursor: pointer; }
-.player { margin: auto; width: min(90vw, 760px); border: 0; padding: 16px; background: #161415; color: var(--paper); }
-.player::backdrop { background: #110e0bba; }
-.player button { display: block; margin: 0 0 12px auto; background: none; border: 0; color: inherit; cursor: pointer; font: 14px var(--mono); }
-.player video { width: 100%; max-height: 70dvh; display: block; object-fit: contain; }
-.player p { font: 12px/1.5 var(--mono); margin-top: 10px; max-width: none; }
 .slides > .controls > button {
   border: 1px solid var(--line);
   border-radius: 50%;

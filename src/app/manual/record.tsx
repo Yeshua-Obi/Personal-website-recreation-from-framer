@@ -1,32 +1,28 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMotion } from "@/components/motion";
 import styles from "./manual.module.css";
 
 export type Performance = { title: string; caption: string; src: string; coverTime?: number | null };
 export type RecordInfo = { cover: string; artist: string; title: string; year: string; spotify?: string | null };
 
-function WatchVideo({ performance }: { performance: Performance }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
-  return <>
-    <button type="button" className={styles.listen} aria-haspopup="dialog" onClick={() => {
-      dialog.current?.showModal();
-      video.current?.play().catch(() => { /* Native controls remain available. */ });
-    }}>Watch video ↗</button>
-    <dialog ref={dialog} className={styles.player} aria-label={performance.title}
-      onClose={() => video.current?.pause()} onClick={event => {
-        if (event.target === dialog.current) dialog.current.close();
-      }}>
-      <button type="button" onClick={() => dialog.current?.close()}>Close ×</button>
-      <video ref={video} controls playsInline preload="none" src={performance.src} aria-label={performance.caption} />
-      <p>{performance.caption}</p>
-    </dialog>
-  </>;
-}
-
 export function RecordSleeve({ record }: { record: RecordInfo | Performance }) {
+  const audio = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [playError, setPlayError] = useState(false);
+  useEffect(() => {
+    const player = audio.current;
+    return () => player?.pause();
+  }, []);
+
+  function play() {
+    setPlayError(false);
+    audio.current?.play().catch(error => {
+      if (error.name !== "AbortError") setPlayError(true);
+    });
+  }
+
   const [failed, setFailed] = useState(false);
   const album = "cover" in record;
   const labelHue = Array.from(record.title).reduce((hue, char) => (hue * 31 + char.charCodeAt(0)) % 360, 0);
@@ -37,9 +33,12 @@ export function RecordSleeve({ record }: { record: RecordInfo | Performance }) {
   const landed = state === "landed";
 
   return <>
-    <button type="button" className={styles.record} data-state={state}
+    {!album && <audio ref={audio} src={record.src} preload="none" aria-label={record.caption}
+      onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
+      onEnded={() => setPlaying(false)} />}
+    <button type="button" className={styles.record} data-playing={album || playing} data-state={state}
       data-extended={extended} data-landed={landed} data-motion={enabled}
-      aria-label={landed ? "Return the record to its sleeve" : "Take the record out of its sleeve"}
+      aria-label={landed ? "Return the record to its sleeve" : album ? "Take the record out of its sleeve" : "Play " + record.title}
       onPointerMove={event => {
         if (event.pointerType !== "mouse") return;
         const button = event.currentTarget;
@@ -51,10 +50,15 @@ export function RecordSleeve({ record }: { record: RecordInfo | Performance }) {
       onBlur={() => { if (state === "stored") setState("ready"); }}
       onClick={event => {
         if (landed) {
+          if (audio.current) {
+            audio.current.pause();
+            audio.current.currentTime = 0;
+          }
           setState(enabled ? "returning" : "stored");
         } else if (state !== "returning") {
           setExtended(state === "ready" && (event.detail === 0 || window.matchMedia("(hover: hover)").matches));
           setState("landed");
+          if (!album) play();
         }
       }}>
       <span className={styles.vinyl} aria-hidden="true"
@@ -67,12 +71,15 @@ export function RecordSleeve({ record }: { record: RecordInfo | Performance }) {
             onLoadedMetadata={({ currentTarget: video }) => {
               video.currentTime = Math.min(record.coverTime ?? 1, Math.max(0, video.duration - .05));
             }} />}
-      <small className={styles.hint} aria-hidden="true">{landed ? "to return" : "to spin"}</small>
+      <small className={styles.hint} aria-hidden="true">{landed ? "to return" : album ? "to spin" : "to play"}</small>
     </button>
     <figcaption className={styles.caption}>
       <span>{album ? record.artist : "Yeshua Obi"} — {record.title}</span>
-      {landed && (album ? <a className={styles.listen} aria-label="Listen on Spotify (opens in a new tab)" href={href} target="_blank" rel="noopener noreferrer"><span>Listen on </span>Spotify ↗</a> : <WatchVideo performance={record} />)}
-      <span>{album ? record.year : "Video"}</span>
+      {landed && (album ? <a className={styles.listen} aria-label="Listen on Spotify (opens in a new tab)" href={href} target="_blank" rel="noopener noreferrer"><span>Listen on </span>Spotify ↗</a> : <button className={styles.listen} type="button"
+        onClick={() => playing ? audio.current?.pause() : play()}>
+        {playing ? "Pause" : playError ? "Retry" : "Play"}
+      </button>)}
+      <span>{album ? record.year : "Audio"}</span>
     </figcaption>
   </>;
 }

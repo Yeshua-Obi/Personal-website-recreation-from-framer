@@ -81,3 +81,20 @@ for (const width of [360, 1280]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
 }
+
+for (const width of [360, 900, 1474, 1920]) {
+  test(`Fashion aligns with the music columns at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/manual#fashion");
+    await page.evaluate(() => document.fonts.ready);
+    const center = async (selector: string) => page.locator(selector).evaluate(el => {
+      const box = el.getBoundingClientRect();
+      return box.left + box.width / 2;
+    });
+    const photo = await center("#fashion img");
+    expect(await center("#fashion figcaption")).toBeCloseTo(photo, 0);
+    expect(photo).toBeCloseTo(await center("#music > div"), 0);
+    expect(await center("#fashion > div")).toBeCloseTo(await center("#music > section"), 0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}

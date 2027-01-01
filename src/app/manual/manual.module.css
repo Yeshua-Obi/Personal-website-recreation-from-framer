@@ -16,7 +16,10 @@
   align-items: center;
   border-top: 1px solid var(--line);
 }
-.worlds article:nth-of-type(even) { grid-template-columns: 3fr 2fr; }
+.worlds article:global(#writing) { grid-template-columns: 3fr 2fr; }
+@media (min-width: 761px) {
+  .worlds article:global(#fashion) > div { justify-self: center; max-width: 100%; }
+}
 .worlds article:nth-of-type(even) > :first-child { grid-area: 1 / 2; }
 .worlds article > * { min-width: 0; margin: 0; }
 .worlds h3 { font: 400 clamp(38px, 4.4vw, 68px)/1.03 var(--sans); letter-spacing: -.058em; margin: 22px 0; text-wrap: balance; }
@@ -173,7 +176,7 @@
 }
 @media (max-width: 760px) {
   .social { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .worlds article, .worlds article:nth-of-type(even) { grid-template-columns: 1fr; gap: 20px; }
+  .worlds article, .worlds article:global(#writing) { grid-template-columns: 1fr; gap: 20px; }
   .worlds article:nth-of-type(even) > :first-child { grid-area: auto; }
   .worlds nav { gap: 4px 18px; }
   .worlds p { font-size: 15px; }

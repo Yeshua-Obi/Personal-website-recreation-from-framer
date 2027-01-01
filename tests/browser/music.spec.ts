@@ -1,10 +1,18 @@
 import { expect, test } from "@playwright/test";
 
-for (const width of [360, 1685]) {
+for (const width of [360, 1685, 1868]) {
   test(`Manual music navigation and full-width vinyl at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 840 });
     await page.goto("/manual#music");
     const section = page.getByRole("region", { name: "Music", exact: true });
+    async function checkActionCenter() {
+      const offset = await section.evaluate(el => {
+        const action = el.querySelector("figcaption :is(button,a)")!.getBoundingClientRect();
+        const counter = el.querySelector("[aria-live]")!.getBoundingClientRect();
+        return action.left + action.width / 2 - counter.left - counter.width / 2;
+      });
+      expect(Math.abs(offset)).toBeLessThan(1);
+    }
     const video = section.locator("video").first();
     await expect(section.locator("img")).toBeVisible();
     await expect(section).toContainText("01 / 02 · Work of Art");
@@ -21,10 +29,12 @@ for (const width of [360, 1685]) {
     const player = section.locator("audio");
     const pause = section.getByRole("button", {name:"Pause",exact:true});
     await expect(pause).toBeVisible();
+    await checkActionCenter();
     await expect(section.locator("a,dialog")).toHaveCount(0);
     await expect.poll(() => player.evaluate(el => (el as HTMLAudioElement).currentTime)).toBeGreaterThan(0);
     await pause.click();
     await expect(stage).toHaveAttribute("data-playing","false");
+    await checkActionCenter();
     await section.getByRole("button", {name:"Play",exact:true}).click();
     await expect(pause).toBeVisible();
     await stage.click();
@@ -49,6 +59,7 @@ for (const width of [360, 1685]) {
     await expect(sleeve.locator("small")).toBeVisible();
     await sleeve.click();
     await expect(link).toBeVisible();
+    await checkActionCenter();
     await expect(link).toHaveAttribute("href", /^https:\/\/open\.spotify\.com\//);
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(section.locator("[data-landed=true]")).toBeVisible();

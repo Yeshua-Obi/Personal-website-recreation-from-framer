@@ -1,4 +1,3 @@
-import { RecordSleeve } from "./record";
 import { Fashion } from "./fashion";
 import { MusicSlides } from "./music-slides";
 import { Gaming } from "./collection";
@@ -48,9 +47,7 @@ export async function PersonalInterests({ pages }: { pages: PersonalPages }) {
         <p>{pages.music.body}</p>
         <p>Right now, I’ve got <em>{record.title}</em> by {record.artist} on repeat.</p>
       </div>
-      <MusicSlides performances={performances} recordTitle={record.title}>
-        <RecordSleeve record={record} />
-      </MusicSlides>
+      <MusicSlides performances={performances} record={record} />
     </article>
     <article id="fashion">
       <div>

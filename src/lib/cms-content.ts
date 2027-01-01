@@ -45,7 +45,7 @@ export const publishedContentQuery = `{
     "illustration":illustration.asset->url,gaming,writing,music,fashion,poemOpening,poemEnding,
     "looks":looks[]{name,alt,"src":image.asset->url},
     "posts":posts[]{href,alt,"image":image.asset->url + "?w=540&auto=format"},
-    "performances":coalesce(performances[]{caption,title,"src":video.asset->url},[])
+    "performances":coalesce(performances[]{caption,title,coverTime,"src":video.asset->url},[])
   },
   "managedSlugs": *[_type == "project" && defined(slug.current)].slug.current,
   "site": *[_type == "siteSettings" && _id == "site-settings"][0]{name,displayName,role,tagline,email,phone,intro,biography,about,personalNote,socials[]{label,url},"portrait":portrait.asset->url,"mark":mark.asset->url},

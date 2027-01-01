@@ -20,13 +20,13 @@ for (const width of [360, 1280]) {
     await expect.poll(() => photo.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await expect(page.locator("#music video[autoplay], #fashion iframe")).toHaveCount(0);
     const performance = page.locator("#music video").first();
-    if (await performance.count()) {
+    if (await page.getByRole("button", { name: "Next music slide" }).count()) {
       await expect(performance).toBeHidden();
       await page.getByRole("button", { name: "Next music slide" }).click();
       await expect(performance).toBeVisible();
       await page.getByRole("button", { name: "Previous music slide" }).click();
       await expect(performance).toBeHidden();
-      expect(await performance.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true);
+      await expect(performance).toHaveCount(0);
       await expect(page.locator("#music img")).toBeVisible();
       await page.getByRole("button", { name: "Previous music slide" }).click();
       await expect(performance).toBeVisible();

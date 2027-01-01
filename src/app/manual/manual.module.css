@@ -138,6 +138,9 @@
   68% { transform: translateY(-7%) rotate(215deg) scale(1.08); z-index: 2; }
   85%, 100% { transform: rotate(250deg); z-index: 2; }
 }
+@media (min-width: 761px) and (min-height: 740px) {
+  .poemArt { position: sticky; top: 90px; align-self: start; }
+}
 .paper {
   background: #f4efe4;
   padding: clamp(28px, 5vw, 78px);

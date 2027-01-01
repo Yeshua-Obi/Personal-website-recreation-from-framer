@@ -6,6 +6,14 @@ for (const width of [360, 1280]) {
     await page.goto("/manual");
     await page.getByRole("navigation", { name: "Personal interests" }).getByText("Writing").click();
     await expect(page).toHaveURL(/#writing$/);
+    const arrow = page.getByRole("button", {name:"Next poem"});
+    const [box, controls] = await page.locator("#writing img, #writing [aria-label='Next poem']")
+      .evaluateAll(nodes => nodes.map(el => el.getBoundingClientRect().toJSON()));
+    expect(controls.y - box.y - box.height).toBeCloseTo(18, 0);
+    expect(controls.x + controls.width).toBeCloseTo(box.x + box.width, 0);
+    await page.getByRole("button", {name:"Previous poem"}).click();
+    await expect(page.locator("#writing h3")).toHaveText("Limbo");
+    await arrow.click();
     const ending = page.getByText(/Little Tommy did not notice/);
     await expect(ending).toBeHidden();
     const toggle = page.locator("#writing button[aria-expanded]");

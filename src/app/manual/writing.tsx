@@ -9,29 +9,19 @@ export function Writing({ poems }: { poems: Poem[] }) {
   const [index, setIndex] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const poem = poems[index];
+  const short = poem.opening.length + poem.ending.length <= 200;
+
   function move(step: number) {
     setExpanded(false);
     setIndex(current => (current + step + poems.length) % poems.length);
   }
 
   return <article id="writing">
-    <div>
+    <section className={`${styles.slides} ${styles.poemArt}`} aria-label="Poems" aria-roledescription="carousel">
       <span className="eyebrow">02 / Writing</span>
       <h3>{poem.title}</h3>
       <p>{poem.intro}</p>
       <img className={styles.illustration} src={poem.image} loading="lazy" width="1536" height="1024" alt={poem.alt} />
-    </div>
-    <section className={styles.slides} aria-label="Poems" aria-roledescription="carousel">
-      <div className={styles.paper}>
-        <blockquote>{poem.opening}</blockquote>
-        {expanded && <>
-          <blockquote>{poem.ending}</blockquote>
-          <cite>— Yeshua Obi</cite>
-        </>}
-        <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-          {expanded ? "Close poem ↑" : "Read the rest ↓"}
-        </button>
-      </div>
       {poems.length > 1 && <div className={styles.controls} onKeyDown={event => {
         if (event.key === "ArrowLeft") move(-1);
         if (event.key === "ArrowRight") move(1);
@@ -41,5 +31,13 @@ export function Writing({ poems }: { poems: Poem[] }) {
         <button type="button" aria-label="Next poem" onClick={() => move(1)}>→</button>
       </div>}
     </section>
+    <div className={styles.paper}>
+      <blockquote>{short ? [poem.opening, poem.ending].join("\n") : poem.opening}</blockquote>
+      {expanded && <blockquote>{poem.ending}</blockquote>}
+      {(expanded || short) && <cite>— Yeshua Obi</cite>}
+      {!short && <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+        {expanded ? "Close poem ↑" : "Read the rest ↓"}
+      </button>}
+    </div>
   </article>;
 }

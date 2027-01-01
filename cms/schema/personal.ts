@@ -1,3 +1,4 @@
+import {CoverFrame} from "../cover-frame";
 import { defineType, defineField, defineArrayMember } from "sanity";
 
 const line = (name: string, title?: string) => defineField({
@@ -32,7 +33,9 @@ export const personalPages = defineType({
       ]}),
     intro("music","music"),
     defineField({name:"performances",group:"music",type:"array",of:[defineArrayMember({type:"object",name:"performance",
-      fields:[line("title"),line("caption"),defineField({name:"video",type:"file",options:{accept:"video/mp4,video/webm"},validation: rule => rule.required().assetRequired()})]})]}),
+      fields:[line("title"),line("caption"),defineField({name:"video",type:"file",options:{accept:"video/mp4,video/webm"},validation: rule => rule.required().assetRequired()}),
+        defineField({name:"coverTime",title:"Sleeve frame",type:"number",components:{input:CoverFrame},validation:rule=>rule.min(0)}),
+      ]})]}),
     intro("fashion","fashion"),
     defineField({name:"looks",group:"fashion",type:"array",validation:rule=>rule.required().min(1),
       of:[defineArrayMember({type:"object",name:"look",fields:[line("name"),image(),line("alt","Image description")]})]}),

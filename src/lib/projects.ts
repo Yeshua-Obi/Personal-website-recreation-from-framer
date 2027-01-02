@@ -31,8 +31,194 @@ export type Project = {
   accent?: string;
 };
 
+export type GridVisual = { src: string; hold: number; fit?: "contain" };
+
+// Work tiles are an independently curated visual edit of the published case.
+// Match known artwork by immutable asset hash (not mutable gallery position).
+// Future/unknown cases default to their chosen cover or real motion preview.
+const gridVisualPlan: Record<string, { asset: string; hold: number; fit?: "contain" }[]> = {
+  "liftme": [
+    {
+      "asset": "cover",
+      "hold": 9000
+    },
+    {
+      "asset": "256e098b95d925734f6786feebcae9c59190be3b",
+      "hold": 4000
+    },
+    {
+      "asset": "229dd32217f1868732a1e0e3725b793b8b2039d6",
+      "hold": 4000
+    }
+  ],
+  "pocket-ledger": [
+    {
+      "asset": "f12546aad4009101cea504be2dd4b9d0e0c9ed0f",
+      "hold": 9000,
+      "fit": "contain"
+    },
+    {
+      "asset": "cover",
+      "hold": 4000
+    }
+  ],
+  "nibss": [
+    {
+      "asset": "cover",
+      "hold": 9000
+    },
+    {
+      "asset": "d2582130d5e0cd5b82b0cdda1690842b87f8271c",
+      "hold": 4000
+    },
+    {
+      "asset": "ceffa4b33cc746b7f3710fbe3d01e1a95cca6dd6",
+      "hold": 4000
+    }
+  ],
+  "baron-architecture": [
+    {
+      "asset": "e8d842e7bccddfca054444778e7a1cabc4846d10",
+      "hold": 9000
+    },
+    {
+      "asset": "f2bd9dfe96fb42a6b8f0be8a2df775321b744cef",
+      "hold": 4000
+    },
+    {
+      "asset": "c18f53049859a37dcbf03d5a6df4bceac29e2555",
+      "hold": 4000
+    }
+  ],
+  "closer-than-we-know": [
+    {
+      "asset": "cover",
+      "hold": 9000
+    },
+    {
+      "asset": "070cb38a033d316834b571e03159351392f683b4",
+      "hold": 4000
+    },
+    {
+      "asset": "e01eeb0fd3a031a3727efcc55ea9f9e004d475a1",
+      "hold": 4000
+    }
+  ],
+  "gentry": [
+    {
+      "asset": "cover",
+      "hold": 9000
+    },
+    {
+      "asset": "4c7e88cd499ff562280c60cb14513ed061e96e6e",
+      "hold": 4000
+    },
+    {
+      "asset": "dfba8c7c68317c58eb3886b55bbc4afb4babdd90",
+      "hold": 4000
+    }
+  ],
+  "leanne-pero-foundation": [
+    {
+      "asset": "4e6366b16bda212d925f8793ea643ab7f0f8d75b",
+      "hold": 9000
+    },
+    {
+      "asset": "64a6822bf0eb29bbf02ef091e85c065b27f31421",
+      "hold": 4000
+    },
+    {
+      "asset": "b601da9a62c64e52131a8caf705e4143d6ed451c",
+      "hold": 4000
+    }
+  ],
+  "numenhaus": [
+    {
+      "asset": "81971f2f06c3d52068d00d40258a0e8a147b6b79",
+      "hold": 9000
+    },
+    {
+      "asset": "e2c0fb34a385e6eeed823f5a26475f04608fa5c5",
+      "hold": 4000
+    },
+    {
+      "asset": "43cb30b0b38e991ae5a7de61401f558e1b6a4483",
+      "hold": 4000
+    }
+  ],
+  "oyntcda": [
+    {
+      "asset": "cover",
+      "hold": 9000
+    },
+    {
+      "asset": "c057ca612519b077c8e07a691d5070ccae7de601",
+      "hold": 4000
+    },
+    {
+      "asset": "0be9bae79c999d97a9bd43124fc50d5266232990",
+      "hold": 4000
+    }
+  ],
+  "ozithy-nylon-depot": [
+    {
+      "asset": "cover",
+      "hold": 9000
+    },
+    {
+      "asset": "e64e66cad560909ee5bd3541222eeb5ed4463cfa",
+      "hold": 4000
+    },
+    {
+      "asset": "056f48c26f52084db5836f180260652bed3bdc41",
+      "hold": 4000
+    }
+  ],
+  "saka": [
+    {
+      "asset": "cover",
+      "hold": 9000
+    },
+    {
+      "asset": "04bb8f7e109f21765bda7c52adee9d0b037e45a9",
+      "hold": 4000
+    },
+    {
+      "asset": "6441817b6d59e5ddb58fd524873da99a1830ca6b",
+      "hold": 4000
+    }
+  ],
+  "taikez": [
+    {
+      "asset": "36122be6a4ce310629fff3611c4b08d4ee809de0",
+      "hold": 9000
+    },
+    {
+      "asset": "63eeee441754879cd1c14caa2fdf20c004f649e2",
+      "hold": 4000
+    },
+    {
+      "asset": "8e9b634b310423623cb0025925f520d3e213af3d",
+      "hold": 4000
+    }
+  ]
+};
+
+export function selectGridVisuals(project: Pick<Project, "slug" | "image" | "gallery">): GridVisual[] | undefined {
+  const plan = gridVisualPlan[project.slug];
+  if (!plan) return undefined;
+  const result: GridVisual[] = [];
+  for (const { asset, hold, fit } of plan) {
+    const src = asset === "cover" ? project.image : project.gallery?.find(item => item.src.includes(asset))?.src;
+    if (src && !result.some(item => item.src === src)) result.push({ src, hold, ...(fit ? { fit } : {}) });
+  }
+  if (!result.length && project.image) result.push({ src: project.image, hold: 9000 });
+  return result;
+}
+
 export type PreviewProject = Pick<Project, "slug" | "title" | "category" | "categories" | "date" | "image" | "video" | "accent"> & {
   gallery?: { src: string }[];
+  gridVisuals?: GridVisual[];
 };
 
 // Card/reel clients never need a case study's full copy or complete gallery.
@@ -42,6 +228,7 @@ export function toProjectPreview(project: Project): PreviewProject {
     categories: project.categories, date: project.date, image: project.image,
     video: project.video, accent: project.accent,
     gallery: project.gallery?.slice(0, 3).map(({ src }) => ({ src })),
+    gridVisuals: selectGridVisuals(project),
   };
 }
 

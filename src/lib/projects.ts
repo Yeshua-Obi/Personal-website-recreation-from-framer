@@ -18,8 +18,8 @@ export type Project = {
   image?: string;
   video?: string | null;
   film?: string | null;
-  sections?: { heading: string; paragraphs: string[] }[];
-  gallery?: { src: string; alt: string; width: number; height: number }[];
+  sections?: { key?: string; heading: string; paragraphs: string[] }[];
+  gallery?: { key?: string; src: string; alt: string; width: number; height: number }[];
   services?: string[];
   location?: string;
   date?: string;
@@ -43,6 +43,22 @@ export function toProjectPreview(project: Project): PreviewProject {
     video: project.video, accent: project.accent,
     gallery: project.gallery?.slice(0, 3).map(({ src }) => ({ src })),
   };
+}
+
+// Chapter-assigned assets use an explicit chapter-NN key prefix. Older case studies
+// keep their existing ungrouped gallery. Every image remains visible exactly once.
+export function arrangeCaseGallery(project: Pick<Project, "sections" | "gallery">) {
+  const chapters = project.sections || [];
+  const images = (project.gallery || []).map((asset, index) => ({asset, index}));
+  const validKeys = new Set(chapters.map(section => section.key).filter((key): key is string => Boolean(key && /^chapter-\d{2}(?:-film)?$/.test(key))));
+  const grouped = new Map<string, typeof images>();
+  const remaining: typeof images = [];
+  for (const entry of images) {
+    const group = entry.asset.key?.match(/^(chapter-\d{2}(?:-film)?)-/)?.[1];
+    if (!group || !validKeys.has(group)) remaining.push(entry);
+    else grouped.set(group, [...(grouped.get(group) || []), entry]);
+  }
+  return { grouped, remaining };
 }
 
 export const projectHref = (slug: string) => `/portfolio/${slug}`;

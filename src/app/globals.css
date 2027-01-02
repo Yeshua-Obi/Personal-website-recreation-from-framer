@@ -729,3 +729,11 @@ a:hover, a:focus-visible { color: var(--hover-ink, var(--blue-ink)); }
 .category-page-grid .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .category-page-grid .project-grid > .project-preview { grid-column: auto; }
 @media(max-width: 600px) { .category-page-grid .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.case-content .case-story-chapter { display: contents; }
+.case-content .case-story-chapter.has-chapter-gallery { display: block; }
+.has-chapter-gallery .case-section { margin-bottom: 36px; }
+.has-chapter-gallery .case-section > h2 { font-size: 17px; font-weight: 500; letter-spacing: .4px; }
+.case-gallery-chapter { margin: 32px 0 64px; }
+.case-gallery-chapter figcaption { max-width: 72ch; line-height: 1.5; }
+@media(max-width: 800px) { .case-gallery-chapter { margin: 24px 0 44px; } }

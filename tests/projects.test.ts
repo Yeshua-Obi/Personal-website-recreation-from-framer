@@ -122,3 +122,14 @@ test("low-resolution portrait gallery captures retain native width only", () => 
     assert.equal(nativeGalleryWidth(asset), undefined);
   }
 });
+
+
+test("case galleries are assigned only to matching explicit chapters; legacy and unknown images remain", async () => {
+  const { arrangeCaseGallery } = await import("../src/lib/projects");
+  const gallery = ["chapter-01-a", "legacy", "chapter-02-a", "chapter-99-missing", "chapter-01-b"].map(key => ({ key, src: key, alt: key, width: 100, height: 100 }));
+  const result = arrangeCaseGallery({ sections: [{ key: "chapter-01", heading: "Discovery", paragraphs: [] }, { key:"chapter-02", heading:"Website", paragraphs: [] }], gallery });
+  assert.deepEqual(result.grouped.get("chapter-01")?.map(e=>e.asset.key), ["chapter-01-a", "chapter-01-b"]);
+  assert.deepEqual(result.grouped.get("chapter-02")?.map(e=>e.asset.key), ["chapter-02-a"]);
+  assert.deepEqual(result.remaining.map(e=>e.asset.key), ["legacy", "chapter-99-missing"]);
+  assert.equal(arrangeCaseGallery({ gallery }).remaining.length, 5);
+});

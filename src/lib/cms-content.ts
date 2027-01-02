@@ -33,8 +33,8 @@ export function decodeCmsContent(value: unknown): PublishedContent {
     ...record, content: paragraphs(record.content).length ? paragraphs(record.content) : Array.isArray(record.sections) ? record.sections.filter(object).flatMap(section => paragraphs(section.paragraphs)) : [],
     categories: Array.isArray(record.categories) ? record.categories.filter(text) : [],
     image: assetUrl(record.image), video: assetUrl(record.video) || null, film: assetUrl(record.film) || null,
-    sections: Array.isArray(record.sections) ? record.sections.filter(object).filter(section => text(section.heading)).map(section => ({ heading: section.heading, paragraphs: paragraphs(section.paragraphs) })) : [],
-    gallery: Array.isArray(record.gallery) ? record.gallery.filter(object).filter(item => assetUrl(item.src)).map(item => ({ src: item.src, alt: text(item.alt) ? item.alt : `${record.title} — project image`, width: typeof item.width === "number" && item.width > 0 ? item.width : 1600, height: typeof item.height === "number" && item.height > 0 ? item.height : 1000 })) : [],
+    sections: Array.isArray(record.sections) ? record.sections.filter(object).filter(section => text(section.heading)).map(section => ({ key: text(section._key) ? section._key : undefined, heading: section.heading, paragraphs: paragraphs(section.paragraphs) })) : [],
+    gallery: Array.isArray(record.gallery) ? record.gallery.filter(object).filter(item => assetUrl(item.src)).map(item => ({ key: text(item._key) ? item._key : undefined, src: item.src, alt: text(item.alt) ? item.alt : `${record.title} — project image`, width: typeof item.width === "number" && item.width > 0 ? item.width : 1600, height: typeof item.height === "number" && item.height > 0 ? item.height : 1000 })) : [],
   })) as Project[];
   return { site, projects: selectPublishedProjects(projects) };
 }
@@ -51,8 +51,8 @@ export const publishedContentQuery = `{
   "managedSlugs": *[_type == "project" && defined(slug.current)].slug.current,
   "site": *[_type == "siteSettings" && _id == "site-settings"][0]{name,displayName,role,tagline,email,phone,intro,biography,about,personalNote,socials[]{label,url},"portrait":portrait.asset->url,"mark":mark.asset->url},
   "projects": *[_type == "project" && status == "published"] | order(orderRank asc, sortOrder asc, slug.current asc){
-    "slug":slug.current,sortOrder,orderRank,title,category,categories,description,status,showOnHome,showInCarousel,showInHomeGrid,content,sections[]{heading,paragraphs},services,location,date,role,credit,disclosure,sourceUrl,accent,
+    "slug":slug.current,sortOrder,orderRank,title,category,categories,description,status,showOnHome,showInCarousel,showInHomeGrid,content,sections[]{_key,heading,paragraphs},services,location,date,role,credit,disclosure,sourceUrl,accent,
     "updatedAt":_updatedAt,"image":image.asset->url,"video":video.asset->url,"film":coalesce(film.asset->url,filmUrl),
-    "gallery":gallery[]{"src":asset->url,alt,"width":asset->metadata.dimensions.width,"height":asset->metadata.dimensions.height}
+    "gallery":gallery[]{_key,"src":asset->url,alt,"width":asset->metadata.dimensions.width,"height":asset->metadata.dimensions.height}
   }
 }`;

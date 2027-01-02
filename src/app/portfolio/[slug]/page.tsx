@@ -30,7 +30,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const {grouped, remaining} = arrangeCaseGallery(project);
   const projectTitle = project.title;
   const filmChapter = project.sections?.find(section => /^chapter-\d{2}-film$/.test(section.key || ""))?.key;
-  const caseFilm = project.film && <div className="case-film"><video src={mediaUrl(project.film)} poster={image ? imageVariantUrl(image, 1600) : undefined} controls playsInline preload="none" aria-label={`${project.title} project film`} /><p>{project.title} / {filmChapter ? "Website walkthrough" : "Film & motion"}</p></div>;
+  const filmPoster = (filmChapter && grouped.get(filmChapter)?.[0]?.asset.src) || image;
+  const caseFilm = project.film && <div className="case-film"><video src={mediaUrl(project.film)} poster={filmPoster ? imageVariantUrl(mediaUrl(filmPoster), 1600) : undefined} controls playsInline preload="none" aria-label={`${project.title} project film`} /><p>{project.title} / {filmChapter ? "Website walkthrough" : "Film & motion"}</p></div>;
   function renderGallery(entries: typeof remaining, chapter = false) {
     if (!entries.length) return null;
     return <div className={chapter ? "case-gallery case-gallery-chapter" : "case-gallery"}>{entries.map(({asset, index}) => {

@@ -46,19 +46,23 @@ export function toProjectPreview(project: Project): PreviewProject {
 }
 
 // Chapter-assigned assets use an explicit chapter-NN key prefix. Older case studies
-// keep their existing ungrouped gallery. Every image remains visible exactly once.
-export function arrangeCaseGallery(project: Pick<Project, "sections" | "gallery">) {
+// keep their existing ungrouped gallery. An explicitly tagged film poster is used
+// on the video element only, not repeated as a standalone figure.
+export function arrangeCaseGallery(project: Pick<Project, "sections" | "gallery" | "film">) {
   const chapters = project.sections || [];
   const images = (project.gallery || []).map((asset, index) => ({asset, index}));
   const validKeys = new Set(chapters.map(section => section.key).filter((key): key is string => Boolean(key && /^chapter-\d{2}(?:-film)?$/.test(key))));
   const grouped = new Map<string, typeof images>();
   const remaining: typeof images = [];
+  const filmChapter = project.film && chapters.find(section => /^chapter-\d{2}-film$/.test(section.key || ""))?.key;
+  const poster = filmChapter ? images.find(entry => entry.asset.key === `${filmChapter}-poster`) : undefined;
   for (const entry of images) {
+    if (entry === poster) continue;
     const group = entry.asset.key?.match(/^(chapter-\d{2}(?:-film)?)-/)?.[1];
     if (!group || !validKeys.has(group)) remaining.push(entry);
     else grouped.set(group, [...(grouped.get(group) || []), entry]);
   }
-  return { grouped, remaining };
+  return { grouped, remaining, poster };
 }
 
 export const projectHref = (slug: string) => `/portfolio/${slug}`;

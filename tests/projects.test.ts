@@ -133,3 +133,15 @@ test("case galleries are assigned only to matching explicit chapters; legacy and
   assert.deepEqual(result.remaining.map(e=>e.asset.key), ["legacy", "chapter-99-missing"]);
   assert.equal(arrangeCaseGallery({ gallery }).remaining.length, 5);
 });
+
+test("an explicitly tagged chapter film poster is not repeated in gallery; absent film retains it", async () => {
+  const { arrangeCaseGallery } = await import("../src/lib/projects");
+  const gallery = ["chapter-05-film-poster", "chapter-05-film-home", "chapter-06-other"].map(key=>({ key, src:key, alt:key, width:100, height:100 }));
+  const sections = [{key:"chapter-05-film",heading:"Website",paragraphs:[]},{key:"chapter-06",heading:"Campaign",paragraphs:[]}];
+  const withFilm = arrangeCaseGallery({sections,gallery,film:"https://example.test/film.mp4"});
+  assert.equal(withFilm.poster?.asset.key,"chapter-05-film-poster");
+  assert.deepEqual(withFilm.grouped.get("chapter-05-film")?.map(x=>x.asset.key),["chapter-05-film-home"]);
+  const noFilm = arrangeCaseGallery({sections,gallery});
+  assert.equal(noFilm.poster,undefined);
+  assert.equal(noFilm.grouped.get("chapter-05-film")?.length,2);
+});

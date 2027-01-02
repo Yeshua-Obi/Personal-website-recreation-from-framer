@@ -1,4 +1,3 @@
-import { LiftMeResearch } from "@/components/liftme-research";
 import { SourceImage } from "@/components/source-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -52,7 +51,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <article className="case-content shell"><section className="case-section"><SectionTitle number="I">Project Overview</SectionTitle><p className="case-overview">{project.description}</p></section>
       {!filmChapter && caseFilm}
       {!project.sections?.length && project.content.filter(paragraph => paragraph.trim() && paragraph.trim() !== project.description.trim()).map((paragraph, index) => <section className="case-section" key={`story-${index}`}><p>{paragraph}</p></section>)}
-      {project.sections?.map((section, index) => <div className={section.key && (grouped.has(section.key) || section.key === filmChapter) ? "case-story-chapter has-chapter-gallery" : "case-story-chapter"} key={section.key || `${section.heading}-${index}`}><section className="case-section"><h2>{section.heading}</h2>{section.paragraphs.map((paragraph, p) => <p key={p}>{paragraph}</p>)}</section>{section.key && section.key === filmChapter && caseFilm}{project.slug === "liftme" && section.key === "chapter-02" && <LiftMeResearch />}{renderGallery(section.key ? grouped.get(section.key) || [] : [], true)}</div>)}
+      {project.sections?.map((section, index) => <div className={section.key && (grouped.has(section.key) || section.key === filmChapter) ? "case-story-chapter has-chapter-gallery" : "case-story-chapter"} key={section.key || `${section.heading}-${index}`}><section className="case-section"><h2>{section.heading}</h2>{section.paragraphs.map((paragraph, p) => <p key={p}>{paragraph}</p>)}</section>{section.key && section.key === filmChapter && caseFilm}{renderGallery(section.key ? grouped.get(section.key) || [] : [], true)}</div>)}
       {renderGallery(remaining)}
     </article>
     <section className="next-project shell"><p className="eyebrow">Next project</p><h2>{next.title}</h2><ActionLink href={projectHref(next.slug)}>View project</ActionLink></section>

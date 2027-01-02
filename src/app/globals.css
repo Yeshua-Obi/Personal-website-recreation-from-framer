@@ -756,7 +756,7 @@ a:hover, a:focus-visible { color: var(--hover-ink, var(--blue-ink)); }
    Keep the entire authored artwork visible and allow opening for detail. */
 .case-gallery { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 24px; align-items: start; }
 .case-gallery figure, .case-gallery figure:nth-child(3n+1) { grid-column: span 6; width: 100%; justify-self: center; align-self: start; }
-.case-gallery .case-gallery-tall, .case-gallery .case-gallery-native-portrait { grid-column: span 4; justify-self: center; }
+.case-gallery figure.case-gallery-tall, .case-gallery figure.case-gallery-native-portrait { grid-column: span 4; justify-self: center; }
 .case-gallery figure.case-gallery-solo { grid-column: 1/-1; }
 .case-gallery-image-link { display: block; position: relative; width: 100%; cursor: zoom-in; }
 .case-gallery .case-gallery-image-link img { width: 100%; height: auto; max-height: min(72svh, 720px); object-fit: contain; background: transparent; }
